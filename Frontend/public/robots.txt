@@ -2,7 +2,7 @@
 User-agent: *
 Allow: /
 
-# Confirmation page — no search value, and indexing it creates duplicate intent
+# Confirmation page. No search value, and indexing it creates duplicate intent
 Disallow: /thank-you
 
 # Housekeeping

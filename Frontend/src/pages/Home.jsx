@@ -13,7 +13,7 @@ const Home = () => (
   <>
     <Seo
       title={null}
-      description="Free daily sports betting picks backed by data, transparent unit tracking, and a 150+ member Discord covering the NFL, NBA, MLB and NHL. Join Runaans Locks free — no card required."
+      description="Free daily sports betting picks backed by data, transparent unit tracking, and a 150+ member Discord covering the NFL, NBA, MLB and NHL. Join Runaans Locks free, no card required."
       path="/"
       schema={faqSchema()}
     />

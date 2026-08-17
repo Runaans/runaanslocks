@@ -47,7 +47,7 @@ const Herobar = () => (
 
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-ink-muted sm:text-xl">
           Data-driven picks, transparent unit tracking, and a fast-growing
-          community built to help you make smarter plays — starting today, for
+          community built to help you make smarter plays, starting today for
           free.
         </p>
 
@@ -63,8 +63,8 @@ const Herobar = () => (
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
 
-          <Link to="/case-studies" className="btn btn-lg btn-secondary w-full sm:w-auto">
-            See member results
+          <Link to="/#reviews" className="btn btn-lg btn-secondary w-full sm:w-auto">
+            See what members say
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>

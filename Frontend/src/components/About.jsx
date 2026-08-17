@@ -14,7 +14,7 @@ const VALUES = [
   },
   {
     title: "Community first",
-    body: "More than just picks — a place where members connect, learn, and get better together.",
+    body: "More than just picks. A place where members connect, learn, and get better together.",
   },
 ];
 
@@ -39,7 +39,7 @@ const About = () => (
 
       <p className="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-pretty text-ink-subtle sm:text-lg">
         We believe winning long term comes from discipline, consistency, and
-        trust — not hype. So we focus on value, transparency, and building a
+        trust, not hype. So we focus on value, transparency, and building a
         space where bettors can learn and grow together.
       </p>
 
@@ -54,10 +54,10 @@ const About = () => (
 
       <div className="mt-10 text-center">
         <Link
-          to="/case-studies"
+          to="/#contact"
           className="inline-flex items-center gap-2 text-sm font-semibold text-brand-300 transition-colors hover:text-brand-200"
         >
-          Read what that looks like in practice
+          Get in touch with us
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>

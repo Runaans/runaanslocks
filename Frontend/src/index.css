@@ -9,7 +9,7 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
 
-  /* Brand purple — anchored on the original purple-500/purple-800 pairing */
+  /* Brand purple, anchored on the original purple-500/purple-800 pairing */
   --color-brand-50: #faf5ff;
   --color-brand-100: #f3e8ff;
   --color-brand-200: #e9d5ff;
@@ -22,7 +22,7 @@
   --color-brand-900: #581c87;
   --color-brand-950: #3b0764;
 
-  /* Surfaces — a deliberate 3-step ramp instead of ad-hoc zinc/neutral mixing */
+  /* Surfaces: a deliberate 3-step ramp instead of ad-hoc zinc/neutral mixing */
   --color-surface-0: #08060d;
   --color-surface-1: #0d0b14;
   --color-surface-2: #14111d;
@@ -43,7 +43,7 @@
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Sticky header height — anchor offsets and the mobile drawer read this */
+  /* Sticky header height. Anchor offsets and the mobile drawer read this */
   --header-h: 4.5rem;
 }
 

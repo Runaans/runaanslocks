@@ -1,6 +1,6 @@
 # Runaans Locks
 
-Monorepo for [runaanslocks.com](https://runaanslocks.com) — a sports betting
+Monorepo for [runaanslocks.com](https://runaanslocks.com), a sports betting
 community offering free daily data-driven picks and transparent unit tracking.
 
 ## Layout
@@ -25,13 +25,13 @@ npm run lint
 
 Notable files:
 
-- `src/lib/site.js` — domain, socials, navigation, and the response-time
+- `src/lib/site.js`: domain, socials, navigation, and the response-time
   promise. Change these here; nothing else hardcodes them.
-- `src/lib/content.js` — copy shared between the page and the structured data
+- `src/lib/content.js`: copy shared between the page and the structured data
   (features, reviews, pricing, FAQ, case studies).
-- `src/components/Seo.jsx` — per-route title, description, canonical, social
+- `src/components/Seo.jsx`: per-route title, description, canonical, social
   card, and JSON-LD.
-- `vercel.json` — SPA rewrites and security headers (HSTS, CSP, and friends).
+- `vercel.json`: SPA rewrites and security headers (HSTS, CSP, and friends).
   The CSP allows only same-origin scripts plus Vercel Analytics; adding a pixel,
   chat widget, or embed means adding its origin here.
 
@@ -53,7 +53,7 @@ Environment variables:
 | `PORT`            | `8080`                                                                     | Listen port                      |
 | `ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:4173,https://runaanslocks.com`     | Comma-separated CORS allowlist   |
 | `PROXY_HOPS`      | `1`                                                                        | Trusted proxies, for rate limits |
-| `NODE_ENV`        | —                                                                          | `production` enables HSTS        |
+| `NODE_ENV`        | none                                                                        | `production` enables HSTS        |
 
 The service intentionally has no auth, upload, payment, or LLM routes. The
 header comment in `server.js` records which security controls are therefore

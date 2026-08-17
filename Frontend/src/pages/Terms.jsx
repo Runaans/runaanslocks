@@ -44,7 +44,7 @@ const Terms = () => (
         <h2>Age and eligibility</h2>
         <p>
           You must be of legal gambling age in your jurisdiction to use this
-          site or act on anything posted in our community — 19+ in most of
+          site or act on anything posted in our community: 19+ in most of
           Canada, 21+ in much of the United States, and different again
           elsewhere. It is your responsibility to know and follow the laws where
           you live. Sports betting is restricted or prohibited in some regions.
@@ -64,8 +64,8 @@ const Terms = () => (
         <p>
           Sports betting carries a real risk of financial loss. Picks can and do
           lose. Any results, unit counts, win rates, or member figures shown on
-          this site — including those on our{" "}
-          <Link to="/case-studies">member results page</Link> — are historical,
+          this site, including the{" "}
+          <Link to="/#reviews">reviews members have left</Link>, are historical,
           are frequently self-reported by members, and are not a promise or
           projection of future performance. You may lose money. Never wager more
           than you can comfortably afford to lose.
@@ -119,8 +119,8 @@ const Terms = () => (
           This site and community are provided &ldquo;as is&rdquo;, without
           warranties of any kind. We do not guarantee uninterrupted access, and
           content may change or be removed at any time. To the fullest extent
-          allowed by law, {SITE.name} is not liable for any losses — including
-          betting losses — arising from your use of this site or our community.
+          allowed by law, {SITE.name} is not liable for any losses, including
+          betting losses, arising from your use of this site or our community.
         </p>
 
         <h2>Changes</h2>
@@ -133,7 +133,7 @@ const Terms = () => (
         <h2>Contact</h2>
         <p>
           Questions about these terms? Reach us through our{" "}
-          <Link to="/#contact">contact channels</Link> — {SITE.responsePromise}{" "}
+          <Link to="/#contact">contact channels</Link>. {SITE.responsePromise}{" "}
           See also our <Link to="/privacy">privacy policy</Link>.
         </p>
       </div>

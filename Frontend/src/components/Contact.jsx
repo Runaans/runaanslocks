@@ -11,7 +11,7 @@ const CHANNELS = [
     key: "discord",
     Icon: MessageCircle,
     label: "Discord",
-    detail: "Fastest route — ask in the community channels",
+    detail: "Fastest route, ask in the community channels",
     href: SITE.joinUrl,
   },
   {

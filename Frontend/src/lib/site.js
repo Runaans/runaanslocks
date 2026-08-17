@@ -3,14 +3,14 @@
  * appears in more than one place, and the values used to build structured data.
  *
  * If the domain, socials, or the response-time promise ever change, change them
- * here — nothing else hardcodes them.
+ * here. Nothing else hardcodes them.
  */
 
 export const SITE = {
   name: "Runaans Locks",
   shortName: "Runaans Locks",
   // Canonical origin, no trailing slash. Also referenced by public/sitemap.xml
-  // and public/robots.txt — update all three together if the domain changes.
+  // and public/robots.txt. Update all three together if the domain changes.
   url: "https://runaanslocks.com",
   tagline: "Your edge in sports betting",
   description:
@@ -23,7 +23,7 @@ export const SITE = {
   // Region used for structured data. Update if the operator is based elsewhere.
   region: "ON",
   country: "CA",
-  // Leave empty to hide the email contact card — do not invent an inbox.
+  // Leave empty to hide the email contact card. Do not invent an inbox.
   email: "",
   socials: {
     instagram: "https://www.instagram.com/runaanslocks/",
@@ -51,21 +51,15 @@ export const SECTIONS = [
 /** Primary navigation. Hash links resolve against the home route. */
 export const NAV_LINKS = [
   { label: "Features", href: "/#features" },
-  { label: "Results", href: "/case-studies" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
   { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-/** Routes included in sitemap.xml — kept beside the router for easy auditing. */
-export const ROUTES = [
-  "/",
-  "/case-studies",
-  "/thank-you",
-  "/privacy",
-  "/terms",
-];
+/** Routes included in sitemap.xml. Kept beside the router for easy auditing. */
+export const ROUTES = ["/", "/thank-you", "/privacy", "/terms"];
 
 export const absoluteUrl = (path = "/") =>
   `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;

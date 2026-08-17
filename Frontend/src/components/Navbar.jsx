@@ -59,7 +59,7 @@ const Navbar = () => {
         <Link
           to="/"
           className="flex shrink-0 items-center rounded-lg"
-          aria-label={`${SITE.name} — home`}
+          aria-label={`${SITE.name} home`}
         >
           <img
             src={logo}

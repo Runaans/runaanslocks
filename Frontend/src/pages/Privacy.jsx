@@ -63,7 +63,7 @@ const Privacy = () => (
         <h3>What we do not collect</h3>
         <ul>
           <li>No names, email addresses, or phone numbers.</li>
-          <li>No payment or financial information — this site takes no payments.</li>
+          <li>No payment or financial information. This site takes no payments.</li>
           <li>No betting account details or sportsbook credentials.</li>
           <li>No advertising or cross-site tracking cookies.</li>
         </ul>
@@ -73,7 +73,7 @@ const Privacy = () => (
           Joining the community takes you to Whop and then to Discord. Our
           social links take you to Instagram, TikTok, and X. Once you leave this
           site, the privacy policy of that service applies to whatever you do
-          there — including any account you create, message you send, or payment
+          there, including any account you create, message you send, or payment
           you make. We have no control over those services and this policy does
           not cover them.
         </p>
@@ -81,7 +81,7 @@ const Privacy = () => (
         <h2>Cookies</h2>
         <p>
           This site sets no advertising or tracking cookies of its own. Third
-          parties you navigate to may set their own — check their policies.
+          parties you navigate to may set their own, so check their policies.
         </p>
 
         <h2>How the information is used</h2>
@@ -108,7 +108,7 @@ const Privacy = () => (
           Depending on where you live, you may have rights to access, correct,
           or delete personal information a business holds about you. Since this
           site does not hold identifiable information about visitors, there is
-          usually nothing for us to retrieve — but if you believe we hold
+          usually nothing for us to retrieve, but if you believe we hold
           something about you, get in touch and we will look into it.
         </p>
 
@@ -130,7 +130,7 @@ const Privacy = () => (
         <p>
           Questions about this policy? Reach us through any channel listed on
           our{" "}
-          <Link to="/#contact">contact section</Link> — {SITE.responsePromise}{" "}
+          <Link to="/#contact">contact section</Link>. {SITE.responsePromise}{" "}
           You may also want to read our{" "}
           <Link to="/terms">terms of use</Link>.
         </p>

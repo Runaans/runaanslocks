@@ -60,7 +60,7 @@ const Reviews = () => (
     <SectionHeading
       eyebrow="Reviews"
       title="What members actually say"
-      lead={`Unedited feedback from the Runaans Locks Discord — all ${TESTIMONIALS.length} reviews, good lines and messy ones alike.`}
+      lead={`Unedited feedback from the Runaans Locks Discord. All ${TESTIMONIALS.length} reviews, good lines and messy ones alike.`}
     />
 
     {/* Mobile: a simple stack reads better than a carousel on a narrow screen */}

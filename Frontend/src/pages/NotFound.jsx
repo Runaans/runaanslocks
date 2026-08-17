@@ -6,9 +6,9 @@ import { SITE } from "../lib/site";
 
 const SUGGESTIONS = [
   { label: "Home", to: "/", desc: "Picks, pricing, and what the community does" },
-  { label: "Member results", to: "/case-studies", desc: "Three member case studies" },
+  { label: "Reviews", to: "/#reviews", desc: "What members say about the server" },
   { label: "Pricing", to: "/#pricing", desc: "Free forever, plus what's coming" },
-  { label: "FAQ", to: "/#faq", desc: "Units, posting times, sportsbooks" },
+  { label: "FAQ", to: "/#faq", desc: "Joining, posting times, sportsbooks" },
   { label: "Getting started", to: "/thank-you", desc: "Your first five minutes" },
   { label: "Contact", to: "/#contact", desc: SITE.responsePromiseShort },
 ];
@@ -17,7 +17,7 @@ const NotFound = () => (
   <>
     <Seo
       title="Page Not Found"
-      description="That page doesn't exist. Head back to the Runaans Locks homepage for free daily picks, member results, and the community Discord."
+      description="That page doesn't exist. Head back to the Runaans Locks homepage for free daily picks, member reviews, and the community Discord."
       path="/404"
       noindex
     />
@@ -38,7 +38,7 @@ const NotFound = () => (
 
         <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-ink-muted sm:text-lg">
           The page you were looking for doesn&apos;t exist, or it moved. No harm
-          done — here&apos;s where everything else lives.
+          done. Here&apos;s where everything else lives.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">

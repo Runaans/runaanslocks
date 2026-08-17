@@ -60,10 +60,10 @@ const Explore = () => (
 
     <div className="mt-10 text-center">
       <Link
-        to="/case-studies"
+        to="/#pricing"
         className="inline-flex items-center gap-2 text-sm font-semibold text-brand-300 transition-colors hover:text-brand-200"
       >
-        See how members put this to work
+        See what you get for free
         <ArrowRight size={16} aria-hidden="true" />
       </Link>
     </div>

@@ -22,7 +22,7 @@ const ScrollManager = () => {
       return () => cancelAnimationFrame(raf);
     }
 
-    // "instant" overrides the smooth scroll-behavior set on :root — a route
+    // "instant" overrides the smooth scroll-behavior set on :root, because a route
     // change should land at the top immediately, not animate there.
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     return undefined;

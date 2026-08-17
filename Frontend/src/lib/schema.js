@@ -24,22 +24,10 @@ export const faqSchema = () => ({
   })),
 });
 
-export const itemListSchema = (name, items) => ({
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name,
-  itemListElement: items.map((item, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    name: item.name,
-    url: absoluteUrl(item.href),
-  })),
-});
-
 /** Combines several nodes into one @graph so a page emits a single script. */
 export const graph = (...nodes) => ({
   "@context": "https://schema.org",
-  // The per-node @context is dropped — the graph carries it for all of them.
+  // The per-node @context is dropped, since the graph carries it for all of them.
   "@graph": nodes.filter(Boolean).map((node) => {
     const copy = { ...node };
     delete copy["@context"];

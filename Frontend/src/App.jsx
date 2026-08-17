@@ -5,7 +5,6 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import Layout from "./components/Layout";
 import ScrollManager from "./components/ScrollManager";
 import Home from "./pages/Home";
-import CaseStudies from "./pages/CaseStudies";
 import ThankYou from "./pages/ThankYou";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
@@ -19,7 +18,6 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="case-studies" element={<CaseStudies />} />
           <Route path="thank-you" element={<ThankYou />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />

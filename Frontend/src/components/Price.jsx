@@ -68,7 +68,7 @@ const Price = () => (
               <button
                 type="button"
                 disabled
-                aria-label={`${plan.title} plan — coming soon`}
+                aria-label={`${plan.title} plan, coming soon`}
                 className="btn btn-lg btn-disabled w-full"
               >
                 {plan.cta}

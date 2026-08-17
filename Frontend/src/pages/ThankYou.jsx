@@ -91,18 +91,18 @@ const ThankYou = () => (
           Open the Discord
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
-        <Link to="/case-studies" className="btn btn-lg btn-secondary">
-          See member results
+        <Link to="/#faq" className="btn btn-lg btn-secondary">
+          Read the FAQ
           <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
 
       <p className="mt-8 text-center text-sm text-ink-subtle">
-        New to unit betting? The{" "}
+        Still have questions? The{" "}
         <Link to="/#faq" className="text-brand-300 underline underline-offset-4 hover:text-brand-200">
           FAQ
         </Link>{" "}
-        explains units, posting times, and which sportsbooks we build slips for.
+        covers posting times and which sportsbooks we build slips for.
       </p>
     </Section>
   </>

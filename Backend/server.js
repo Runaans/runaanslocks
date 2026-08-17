@@ -8,7 +8,7 @@ import cors from "cors";
  * no authenticated, stateful, or payment routes. The hardening below is the
  * baseline any future route inherits.
  *
- * Deliberately not implemented, because nothing here needs them yet — add them
+ * Deliberately not implemented, because nothing here needs them yet. Add them
  * with the feature that requires them, not before:
  *   - CSRF tokens: no cookie-authenticated, state-changing endpoints exist.
  *     Required as soon as one does (or use SameSite=Strict + a custom header).
@@ -44,7 +44,7 @@ const PORT = Number(process.env.PORT ?? 8080);
 const IS_PROD = process.env.NODE_ENV === "production";
 
 /* ---------------------------------------------------------------------------
- * CORS — explicit allowlist, no wildcard
+ * CORS: explicit allowlist, no wildcard
  * ------------------------------------------------------------------------- */
 const ALLOWED_ORIGINS = (
   process.env.ALLOWED_ORIGINS ??
@@ -93,13 +93,13 @@ app.use((req, res, next) => {
 });
 
 /* ---------------------------------------------------------------------------
- * Body parsing — capped so a large payload cannot exhaust memory
+ * Body parsing, capped so a large payload cannot exhaust memory
  * ------------------------------------------------------------------------- */
 app.use(express.json({ limit: "16kb" }));
 app.use(express.urlencoded({ extended: false, limit: "16kb" }));
 
 /* ---------------------------------------------------------------------------
- * Rate limiting — fixed window, in-memory
+ * Rate limiting: fixed window, in-memory
  *
  * Adequate for a single instance. Move to a shared store (Redis) before running
  * more than one process, otherwise each instance keeps its own counter.
@@ -151,7 +151,7 @@ app.use((req, res) => {
 });
 
 /* ---------------------------------------------------------------------------
- * Error handler — never leak stack traces to the client
+ * Error handler. Never leak stack traces to the client
  * ------------------------------------------------------------------------- */
 // eslint-disable-next-line no-unused-vars -- express identifies error handlers by arity
 app.use((err, req, res, next) => {

@@ -36,7 +36,7 @@ const Seo = ({
   description = SITE.description,
   path = "/",
   image = "/og-image.png",
-  imageAlt = `${SITE.name} — ${SITE.tagline}`,
+  imageAlt = `${SITE.name}: ${SITE.tagline}`,
   noindex = false,
   schema,
 }) => {

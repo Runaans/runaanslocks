@@ -17,7 +17,6 @@ const FOOTER_NAV = [
     heading: "Explore",
     links: [
       { label: "Features", to: "/#features" },
-      { label: "Member results", to: "/case-studies" },
       { label: "Reviews", to: "/#reviews" },
       { label: "Pricing", to: "/#pricing" },
     ],
@@ -46,7 +45,7 @@ const Footer = () => (
       <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-8">
         {/* Brand */}
         <div className="max-w-sm">
-          <Link to="/" className="inline-flex rounded-lg" aria-label={`${SITE.name} — home`}>
+          <Link to="/" className="inline-flex rounded-lg" aria-label={`${SITE.name} home`}>
             <img
               src={logo}
               alt={`${SITE.name} logo`}
@@ -129,7 +128,7 @@ const Footer = () => (
       <div className="mt-10 border-t border-line pt-6">
         <p className="text-xs leading-relaxed text-ink-subtle">
           Must be of legal betting age in your jurisdiction. Sports betting
-          involves financial risk — nothing on this site is financial advice, and
+          involves financial risk. Nothing on this site is financial advice, and
           past results never guarantee future ones. Only wager what you can
           afford to lose. If gambling stops being fun, help is available at{" "}
           <a
