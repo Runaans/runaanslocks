@@ -1,0 +1,11 @@
+# https://runaanslocks.com/robots.txt
+User-agent: *
+Allow: /
+
+# Confirmation page — no search value, and indexing it creates duplicate intent
+Disallow: /thank-you
+
+# Housekeeping
+Disallow: /*.json$
+
+Sitemap: https://runaanslocks.com/sitemap.xml
