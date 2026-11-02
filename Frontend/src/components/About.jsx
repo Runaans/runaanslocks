@@ -22,7 +22,7 @@ const About = () => (
   <section id="about" className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
     <div
       aria-hidden="true"
-      className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(168,85,247,0.16),transparent_55%)]"
+      className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(139,92,255,0.16),transparent_55%)]"
     />
     <div aria-hidden="true" className="grid-overlay absolute inset-0 -z-10 opacity-20" />
     <div
@@ -46,7 +46,7 @@ const About = () => (
       <div className="mt-14 grid gap-5 md:grid-cols-3">
         {VALUES.map((value) => (
           <div key={value.title} className="card card-interactive p-6">
-            <h3 className="text-base font-semibold text-ink">{value.title}</h3>
+            <h3 className="text-base font-bold text-ink">{value.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">{value.body}</p>
           </div>
         ))}

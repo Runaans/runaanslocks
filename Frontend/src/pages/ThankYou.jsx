@@ -67,7 +67,7 @@ const ThankYou = () => (
             </span>
 
             <div>
-              <h2 className="text-base font-semibold text-ink">{step.title}</h2>
+              <h2 className="text-base font-bold text-ink">{step.title}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{step.body}</p>
             </div>
           </li>

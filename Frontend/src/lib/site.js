@@ -50,6 +50,7 @@ export const SECTIONS = [
 
 /** Primary navigation. Hash links resolve against the home route. */
 export const NAV_LINKS = [
+  { label: "Results", href: "/#results" },
   { label: "Features", href: "/#features" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Pricing", href: "/#pricing" },

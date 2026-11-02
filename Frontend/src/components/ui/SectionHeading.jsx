@@ -15,7 +15,7 @@ const SectionHeading = ({
     >
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
 
-      <Tag className="mt-4 text-3xl font-bold tracking-tight text-balance text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+      <Tag className="mt-4 text-3xl font-extrabold tracking-tight text-balance text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
         {title}
       </Tag>
 

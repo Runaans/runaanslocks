@@ -11,11 +11,67 @@ import avatarTerry from "../assets/terry.avif";
 import avatarHavon from "../assets/havon1.avif";
 
 export const STATS = [
-  { value: 2, label: "Expert cappers", suffix: "" },
-  { value: 150, label: "Community members", suffix: "+" },
-  { value: 100, label: "Units won", suffix: "+" },
-  { value: 10000, label: "In member winnings", prefix: "$", suffix: "+", separator: "," },
+  { id: "cappers", value: 2, label: "Expert cappers", suffix: "" },
+  { id: "members", value: 150, label: "Community members", suffix: "+" },
+  { id: "units", value: 100, label: "Units won", suffix: "+" },
+  { id: "winnings", value: 10000, label: "In member winnings", prefix: "$", suffix: "+", separator: "," },
 ];
+
+/**
+ * Betting record, shown right under the hero. This is the hook of the site.
+ *
+ * Every number here must come from the real recaps each capper posts in their
+ * Discord tracker channel. The combined totals are worked out by adding the
+ * cappers together, so only the per-capper numbers need updating.
+ *
+ * Leave anything unknown as null. Locally (npm run dev) a null shows as "?";
+ * on the live site it is hidden, so a missing number never ships as a made-up
+ * one.
+ */
+export const RECORD = {
+  // Date of the latest recaps these numbers come from, as "YYYY-MM-DD"
+  updated: "2026-11-01",
+  // The periods shown for every capper, in this order. Each capper's
+  // periods object below needs a value for every id listed here.
+  periods: [
+    { id: "day", label: "November 1" },
+    { id: "month", label: "October" },
+    { id: "year", label: "2026 so far" },
+  ],
+  cappers: [
+    {
+      id: "runaans",
+      name: "Runaans",
+      role: "Owner",
+      sports: ["Football", "Basketball", "Soccer"],
+      accent: "violet",
+      allTime: 64.74,
+      periods: { day: 2.18, month: 30.76, year: 59.55 },
+    },
+    {
+      id: "gamba",
+      name: "Gamba",
+      role: "Capper",
+      sports: ["Football", "Basketball"],
+      accent: "gold",
+      allTime: 132.4,
+      periods: { day: -8.74, month: 81.52, year: 122.14 },
+    },
+  ],
+  seasons: [
+    // Both cappers combined. approx: true shows a whole number ("+78u") for a
+    // figure that was only given rounded.
+    { id: "nfl", league: "NFL", season: "2026 season", units: 78, approx: true },
+  ],
+  // Latest cashed picks, newest first. Up to five are shown. tag is a short
+  // label such as the league, capper is a capper id from above, odds is optional.
+  recentWins: [
+    { date: "2026-11-01", capper: "runaans", tag: "NFL", pick: "Bhayshul Tuten Over 61.5 Rushing Yards", units: 1.0 },
+    { date: "2026-11-01", capper: "runaans", tag: "NFL", pick: "Garrett Wilson Over 57.5 Rec. Yards", units: 1.0 },
+    { date: "2026-11-01", capper: "runaans", tag: "NFL", pick: "Okonkwo 31+ Rec. Yards", units: 1.0 },
+    { date: "2026-11-01", capper: "runaans", tag: "NFL", pick: "Makai Lemon Over 43.5 Rec. Yards", units: 1.0 },
+  ],
+};
 
 export const FEATURES = [
   {

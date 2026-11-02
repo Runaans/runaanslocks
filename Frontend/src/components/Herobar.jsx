@@ -3,6 +3,7 @@ import { ArrowUpRight, ArrowRight, CheckCircle2 } from "lucide-react";
 import background from "../assets/background.png";
 import { SITE } from "../lib/site";
 import Container from "./ui/Container";
+import HeroScorecard from "./HeroScorecard";
 
 const TRUST_POINTS = ["Free forever", "No card required", "Picks every day"];
 
@@ -21,14 +22,14 @@ const Herobar = () => (
     <div aria-hidden="true" className="absolute inset-0 -z-10 bg-surface-0/72" />
     <div
       aria-hidden="true"
-      className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_45%,rgba(168,85,247,0.28),transparent_58%)]"
+      className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_45%,rgba(139,92,255,0.28),transparent_58%)]"
     />
     <div
       aria-hidden="true"
       className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-b from-transparent to-surface-0"
     />
 
-    <Container className="py-24 sm:py-28">
+    <Container size="wide" className="grid items-center gap-14 py-24 sm:py-28 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
       <div className="max-w-2xl">
         <p className="eyebrow">
           <span
@@ -63,8 +64,8 @@ const Herobar = () => (
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
 
-          <Link to="/#reviews" className="btn btn-lg btn-secondary w-full sm:w-auto">
-            See what members say
+          <Link to="/#results" className="btn btn-lg btn-secondary w-full sm:w-auto">
+            See our record
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
@@ -78,6 +79,9 @@ const Herobar = () => (
           ))}
         </ul>
       </div>
+
+      {/* Desktop only: on phones the full board sits right below the hero */}
+      <HeroScorecard className="hidden lg:block" />
     </Container>
   </section>
 );

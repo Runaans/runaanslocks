@@ -6,7 +6,7 @@ const PageHeader = ({ eyebrow, title, lead, trail, size = "default", children })
   <header className="relative isolate overflow-hidden border-b border-line pt-12 pb-14 sm:pt-16 sm:pb-16">
     <div
       aria-hidden="true"
-      className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(168,85,247,0.16),transparent_60%)]"
+      className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(139,92,255,0.16),transparent_60%)]"
     />
 
     <Container size={size}>
@@ -14,7 +14,7 @@ const PageHeader = ({ eyebrow, title, lead, trail, size = "default", children })
 
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
 
-      <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-balance text-ink sm:text-4xl lg:text-5xl">
+      <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-balance text-ink sm:text-4xl lg:text-5xl">
         {title}
       </h1>
 

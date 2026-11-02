@@ -8,25 +8,37 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
+  /* Headings and big numbers. Heavier and more geometric than the body face */
+  --font-display: "Sora", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand purple, anchored on the original purple-500/purple-800 pairing */
-  --color-brand-50: #faf5ff;
-  --color-brand-100: #f3e8ff;
-  --color-brand-200: #e9d5ff;
-  --color-brand-300: #d8b4fe;
-  --color-brand-400: #c084fc;
-  --color-brand-500: #a855f7;
-  --color-brand-600: #9333ea;
-  --color-brand-700: #7e22ce;
-  --color-brand-800: #6b21a8;
-  --color-brand-900: #581c87;
-  --color-brand-950: #3b0764;
+  /* Brand purple. A richer, slightly cooler violet than stock Tailwind purple,
+     so it reads premium on near-black instead of neon pink. */
+  --color-brand-50: #f6f3ff;
+  --color-brand-100: #ede8ff;
+  --color-brand-200: #ddd3ff;
+  --color-brand-300: #c3b1ff;
+  --color-brand-400: #a585ff;
+  --color-brand-500: #8b5cff;
+  --color-brand-600: #7a3ff2;
+  --color-brand-700: #6830d4;
+  --color-brand-800: #5627ab;
+  --color-brand-900: #45218a;
+  --color-brand-950: #29125a;
 
-  /* Surfaces: a deliberate 3-step ramp instead of ad-hoc zinc/neutral mixing */
-  --color-surface-0: #08060d;
-  --color-surface-1: #0d0b14;
-  --color-surface-2: #14111d;
-  --color-surface-3: #1c1828;
+  /* Results. Used only for wins/losses so green always means money */
+  --color-win: #3ee69b;
+  --color-loss: #ff6b8a;
+
+  /* One colour per capper, used on every chart mark. Checked for lightness
+     band, colourblind separation and contrast against the dark surfaces */
+  --color-capper-violet: #8b5cff;
+  --color-capper-gold: #c8820a;
+
+  /* Surfaces: a deliberate 4-step ramp with a faint violet tint */
+  --color-surface-0: #09070f;
+  --color-surface-1: #0e0b17;
+  --color-surface-2: #151120;
+  --color-surface-3: #1e1a2c;
 
   /* Text */
   --color-ink: #f6f4fb;
@@ -38,8 +50,8 @@
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.7);
   --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -20px rgba(0, 0, 0, 0.85);
-  --shadow-glow: 0 0 0 1px rgba(168, 85, 247, 0.22),
-    0 24px 64px -28px rgba(168, 85, 247, 0.55);
+  --shadow-glow: 0 0 0 1px rgba(139, 92, 255, 0.24),
+    0 24px 64px -28px rgba(139, 92, 255, 0.6);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -68,6 +80,16 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+/* In the base layer so tracking-* and font-* utilities still win */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
 }
 
 /* Locks background scroll while the mobile navigation drawer is open */
@@ -122,7 +144,7 @@ body[data-scroll-locked="true"] {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1;
     white-space: nowrap;
     transition: transform 0.18s var(--ease-out-quint),
@@ -156,10 +178,10 @@ body[data-scroll-locked="true"] {
       var(--color-brand-700)
     );
     color: #fff;
-    box-shadow: 0 8px 24px -12px rgba(168, 85, 247, 0.9);
+    box-shadow: 0 8px 24px -12px rgba(139, 92, 255, 0.9);
   }
   .btn-primary:hover {
-    box-shadow: 0 14px 34px -12px rgba(168, 85, 247, 1);
+    box-shadow: 0 14px 34px -12px rgba(139, 92, 255, 1);
     transform: translateY(-1px);
   }
 
@@ -262,11 +284,29 @@ body[data-scroll-locked="true"] {
   /* Decorative ------------------------------------------------------------- */
   .grid-overlay {
     background-image: linear-gradient(
-        rgba(168, 85, 247, 0.07) 1px,
+        rgba(139, 92, 255, 0.07) 1px,
         transparent 1px
       ),
-      linear-gradient(90deg, rgba(168, 85, 247, 0.07) 1px, transparent 1px);
+      linear-gradient(90deg, rgba(139, 92, 255, 0.07) 1px, transparent 1px);
     background-size: 44px 44px;
+  }
+
+  /* Charts ----------------------------------------------------------------- */
+  /* Lines draw in once the chart scrolls into view (see UnitsChart) */
+  .chart-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .chart-area {
+    opacity: 0;
+  }
+  .chart-drawn .chart-line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.6s var(--ease-out-quint);
+  }
+  .chart-drawn .chart-area {
+    opacity: 1;
+    transition: opacity 0.8s ease 0.6s;
   }
 
   /* Skip link -------------------------------------------------------------- */

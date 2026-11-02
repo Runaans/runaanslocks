@@ -25,7 +25,7 @@ const NotFound = () => (
     <section className="relative isolate overflow-hidden py-20 sm:py-28">
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(168,85,247,0.18),transparent_58%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(139,92,255,0.18),transparent_58%)]"
       />
       <div aria-hidden="true" className="grid-overlay absolute inset-0 -z-10 opacity-20" />
 
