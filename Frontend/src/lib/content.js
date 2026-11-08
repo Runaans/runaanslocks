@@ -30,12 +30,12 @@ export const STATS = [
  */
 export const RECORD = {
   // Date of the latest recaps these numbers come from, as "YYYY-MM-DD"
-  updated: "2026-11-01",
+  updated: "2026-11-05",
   // The periods shown for every capper, in this order. Each capper's
   // periods object below needs a value for every id listed here.
   periods: [
-    { id: "day", label: "November 1" },
-    { id: "month", label: "October" },
+    { id: "day", label: "November 5" },
+    { id: "month", label: "November" },
     { id: "year", label: "2026 so far" },
   ],
   cappers: [
@@ -45,8 +45,8 @@ export const RECORD = {
       role: "Owner",
       sports: ["Football", "Basketball", "Soccer"],
       accent: "violet",
-      allTime: 64.74,
-      periods: { day: 2.18, month: 30.76, year: 59.55 },
+      allTime: 68.69,
+      periods: { day: -2.88, month: 6.13, year: 63.5 },
     },
     {
       id: "gamba",
@@ -54,8 +54,8 @@ export const RECORD = {
       role: "Capper",
       sports: ["Football", "Basketball"],
       accent: "gold",
-      allTime: 132.4,
-      periods: { day: -8.74, month: 81.52, year: 122.14 },
+      allTime: 178.01,
+      periods: { day: 0.89, month: 36.87, year: 167.75 },
     },
   ],
   seasons: [
