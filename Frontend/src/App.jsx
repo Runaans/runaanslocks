@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import Layout from "./components/Layout";
 import ScrollManager from "./components/ScrollManager";
+import WhopPixel from "./components/WhopPixel";
 import Home from "./pages/Home";
 import ThankYou from "./pages/ThankYou";
 import Privacy from "./pages/Privacy";
@@ -14,6 +15,7 @@ function App() {
   return (
     <>
       <ScrollManager />
+      <WhopPixel />
 
       <Routes>
         <Route element={<Layout />}>

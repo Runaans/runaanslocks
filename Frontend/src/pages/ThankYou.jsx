@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, ArrowUpRight, ArrowRight, Clock } from "lucide-react";
 import Seo from "../components/Seo";
@@ -30,7 +31,27 @@ const STEPS = [
   },
 ];
 
-const ThankYou = () => (
+// Whop's free checkout link redirects here after someone joins, so landing on
+// this page is the registration. The session flag stops a reload from
+// counting the same join twice.
+const REGISTERED_KEY = "rl_registration_tracked";
+
+const useTrackRegistration = () => {
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(REGISTERED_KEY)) return;
+      sessionStorage.setItem(REGISTERED_KEY, "1");
+    } catch {
+      // Storage can be blocked (private mode); tracking once more is fine.
+    }
+    window.whop?.track("complete_registration");
+  }, []);
+};
+
+const ThankYou = () => {
+  useTrackRegistration();
+
+  return (
   <>
     <Seo
       title="Welcome to the Community"
@@ -106,6 +127,7 @@ const ThankYou = () => (
       </p>
     </Section>
   </>
-);
+  );
+};
 
 export default ThankYou;

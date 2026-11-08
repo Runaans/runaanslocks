@@ -40,6 +40,11 @@
     <meta name="twitter:image" content="https://runaanslocks.com/og-image.png" />
     <meta name="twitter:image:alt" content="Runaans Locks logo over neon NFL, NBA, MLB and NHL league marks" />
 
+    <!-- Whop Pixel, exactly as Whop provides it. The CSP in vercel.json allows
+         this inline script by its sha256 hash, so any edit to it (even
+         whitespace) needs a new hash there or the pixel will be blocked. -->
+    <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_buQbPoEys0q9E3");whop.track("page");</script>
+
     <!-- Fonts. Loaded here rather than via CSS @import so the request starts
          alongside the stylesheet instead of after it. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
