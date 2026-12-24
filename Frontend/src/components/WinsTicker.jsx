@@ -10,8 +10,8 @@ const Wins = ({ copy = false }) => (
     aria-hidden={copy || undefined}
     className={`flex shrink-0 items-center ${copy ? "motion-reduce:hidden" : ""}`}
   >
-    {recentWins.map((w) => (
-      <li key={`${w.date}-${w.pick}`} className="flex items-center gap-2.5 px-6 text-sm whitespace-nowrap">
+    {recentWins.map((w, i) => (
+      <li key={`${i}-${w.pick}`} className="flex items-center gap-2.5 px-6 text-sm whitespace-nowrap">
         <span className="text-brand-300">
           <SportIcon sport={w.sport} size={15} />
         </span>

@@ -196,7 +196,7 @@ const RecentWins = ({ wins }) => (
 
         return (
           <motion.li
-            key={`${w.date}-${w.pick}`}
+            key={`${i}-${w.pick}`}
             variants={fadeUp(i * 0.08)}
             initial="hidden"
             whileInView="visible"

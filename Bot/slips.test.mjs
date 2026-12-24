@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readImages } from "./ocr.mjs";
-import { gambaWins, parseSlip, slipPosts } from "./slips.mjs";
+import { gambaWins, keepWins, parseSlip, sameSlip, slipPosts } from "./slips.mjs";
 
 // The layouts and reading mistakes are from real slips. The money is made up.
 const FANDUEL = `FANDUEL
@@ -44,7 +44,9 @@ $10.00 Same Game Parlay
 DJ Moore: 80+ Rec Yards
 Rec Yards
 Luther Burden lll: 80+ Rec Yards
+Rec Yards
 © Khalil Shakir: 60+ Rec Yards
+Rec Yards
 $10.00 $400.00 incl $130.00 Boost
 (© $400.00 Returned`;
 
@@ -75,6 +77,30 @@ test("reads single bets", () => {
   );
 });
 
+test("a three word name in a DraftKings touchdown parlay", () => {
+  const aside = "Amon-Ra St. Brown\nAnytime TD Scorer\nTrey McBride\nAnytime TD Scorer";
+  assert.equal(pick(DRAFTKINGS, aside)[0], "Amon-Ra St. Brown, Trey McBride Anytime TD");
+});
+
+test("two readings have to match exactly", () => {
+  const good = parseSlip(FANDUEL);
+  assert.ok(sameSlip(good, parseSlip(FANDUEL)));
+  // The money adds up in both of these, so only a second reading can tell
+  assert.equal(sameSlip(good, parseSlip(FANDUEL.replace("Markkanen 4+ Threes", "Markkanen 1+ Threes"))), false);
+  assert.equal(sameSlip(parseSlip(DRAFTKINGS, DRAFTKINGS_ASIDE), parseSlip(DRAFTKINGS, DRAFTKINGS_ASIDE.replace("Higgins", "Higglns"))), false);
+  assert.equal(sameSlip(good, null), false);
+  assert.equal(sameSlip(null, null), false);
+});
+
+test("wins already on the site stay when a picture can't be read", () => {
+  const win = (date, pick) => ({ date, capper: "gamba", pick, odds: "+573", units: 1 });
+  const published = [win("2026-12-23", "A Bee, C Dee 4+ Threes"), win("2026-12-20", "E Eff 20+ Points")];
+  assert.deepEqual(keepWins([], published), published);
+  const fresh = win("2026-12-24", "G Aitch 5+ Assists");
+  assert.deepEqual(keepWins([fresh, win("2026-12-23", "C Dee, A Bee 4+ Threes")], published).map((w) => w.date), ["2026-12-24", "2026-12-23", "2026-12-20"]);
+  assert.equal(keepWins([fresh], published, 1)[0], fresh);
+});
+
 test("a FanDuel title that wraps, with a boost banner above it", () => {
   const wrapped = `Same Game Parlay” FELT +1604
 PROFIT BOOST
@@ -84,6 +110,8 @@ Thompson 5+ Points
 $10.00 $170.40
 TOTAL WAGER WON ON FANDUEL`;
   assert.equal(pick(wrapped)[0], "Ausar Thompson 8+ Assists, 8+ Rebounds, 5+ Points");
+  const lostComma = wrapped.replace("8+ Rebounds, Ausar A\nThompson", "8+ Rebounds A\nAusar Thompson");
+  assert.equal(parseSlip(lostComma), null);
 });
 
 test("anything that doesn't add up is skipped", () => {
@@ -97,6 +125,14 @@ test("anything that doesn't add up is skipped", () => {
     "a DraftKings leg that can't be read": [DRAFTKINGS, DRAFTKINGS_ASIDE.replace("Tee Higgins", "Te3 H")],
     "a name read two ways": [FANDUEL.replace("j= Lauri Markkanen", "j= Lauri Markkanon")],
     "a list cut short": [FANDUEL.replace("Toumani Camara 4+ Threes AN", "Toumani Cam...")],
+    "a same game leg with a misread number": [BOOSTED.replace("60+ Rec", "Z0+ Rec")],
+    "a same game leg with a misread colon": [BOOSTED.replace("Shakir: 60+", "Shakir; 60+")],
+    "a same game leg on the winner": [BOOSTED.replace("DJ Moore", "CHI Bears\nMoneyline\nDJ Moore")],
+    "a combined stat": [DRAFTKINGS, DRAFTKINGS_ASIDE.replace("Higgins Receiving Yards", "Higgins Receiving Yards + Rushing Yards")],
+    "an icon read as part of a name": [THESCORE.replace("© Nah", "1O Nah")],
+    "a first name that can't be read": [THESCORE.replace("Nah’Shon Hyland", "N4h Shon Hyland")],
+    "a voided leg with new odds": [`${DRAFTKINGS}\nOne or more legs were voided or pushed.`, DRAFTKINGS_ASIDE],
+    "odds a few points off": [FANDUEL.replace("+573", "+576")],
     "a round robin": ["Round Robin (3) 3/3 Settled\n20+, 20+\nWager: $30.00 CAD | Paid: $427.77 CAD", ""],
     "a losing cash out": ["$10.00 Straight\nRico Dowdle: 60+ Rushing Yards +475\n$10.00 $5.00\n$5.00 Returned"],
     chat: ["let's go"],
@@ -111,10 +147,9 @@ test("wins: units, the night before, and one bet posted twice", () => {
     "Toumani Camara 4+ Threes, Lauri Markkanen 4+ Threes",
   );
   const wins = gambaWins([
-    { at: "2026-12-24T15:00:00Z", text: swapped, aside: "" },
-    { at: "2026-12-24T06:00:00Z", text: FANDUEL, aside: "" },
-    { at: "2026-12-20T20:59:00Z", text: DRAFTKINGS, aside: DRAFTKINGS_ASIDE },
-    { at: "2026-12-24T07:00:00Z", text: "unreadable", aside: "" },
+    { at: "2026-12-24T15:00:00Z", slip: parseSlip(swapped) },
+    { at: "2026-12-24T06:00:00Z", slip: parseSlip(FANDUEL) },
+    { at: "2026-12-20T20:59:00Z", slip: parseSlip(DRAFTKINGS, DRAFTKINGS_ASIDE) },
   ]);
   assert.deepEqual(wins, [
     { date: "2026-12-23", capper: "gamba", sport: "basketball", pick: "Lauri Markkanen, Toumani Camara 4+ Threes", odds: "+573", units: 1.15 },
@@ -123,7 +158,7 @@ test("wins: units, the night before, and one bet posted twice", () => {
 });
 
 test("wins: a slip shared the next morning keeps the day it won", () => {
-  const dateOf = (at, later) => gambaWins([{ at, later, text: FANDUEL, aside: "" }])[0].date;
+  const dateOf = (at, later) => gambaWins([{ at, later, slip: parseSlip(FANDUEL) }])[0].date;
   assert.equal(dateOf("2026-12-03T15:52:00Z", true), "2026-12-02");
   assert.equal(dateOf("2026-12-14T04:25:00Z", true), "2026-12-13");
   // An early kickoff, cashed live at 9:43am

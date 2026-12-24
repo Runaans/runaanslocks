@@ -26,11 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install the picture reader
-        run: npm ci --ignore-scripts --prefix Bot
-
       - name: Test the rules
-        run: node --test Bot/record.test.mjs Bot/slips.test.mjs
+        run: node --test Bot/record.test.mjs
 
       - name: Read the latest results
         id: record
@@ -41,11 +38,24 @@ jobs:
           SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
 
+      # On its own, with a time limit, so a slip can never hold up the units
+      - name: Read Gamba's winning slips
+        id: wins
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          npm ci --ignore-scripts --prefix Bot
+          node --test Bot/slips.test.mjs
+          node Bot/update-wins.mjs
+        env:
+          ACCEPT: ${{ inputs.accept }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+
       - name: Publish
-        if: steps.record.outputs.changed == 'true'
         env:
           UPDATED: ${{ steps.record.outputs.updated }}
         run: |
+          git diff --quiet -- Frontend/src/data/record.json && exit 0
           # Same author as the rest of the repo
           git config user.name "$(git log -1 --format=%an)"
           git config user.email "$(git log -1 --format=%ae)"
@@ -57,7 +67,7 @@ jobs:
       # Good numbers are already out by now. Failing here makes GitHub email
       # the owner about whatever couldn't be read.
       - name: Report problems
-        if: steps.record.outputs.problems != '0'
+        if: steps.record.outputs.problems != '0' || steps.wins.outcome == 'failure'
         run: |
           echo "Something couldn't be read. See the warnings on this run."
           exit 1

@@ -12,8 +12,11 @@ const langPath = join(
  * Each image is { data, width, height }. Gives back { text, aside } for each,
  * where aside is the picture without its left edge. A picture that can't be
  * opened comes back empty.
+ *
+ * tilt turns the pictures about half a degree first. Every letter then lands on
+ * different pixels, so a chance misreading rarely comes out the same twice.
  */
-export const readImages = async (images, workers = 3) => {
+export const readImages = async (images, { tilt = false, workers = 3 } = {}) => {
   const out = images.map(() => ({ text: "", aside: "" }));
   let next = 0;
 
@@ -21,7 +24,8 @@ export const readImages = async (images, workers = 3) => {
     // Without an errorHandler, one bad picture would end the whole run
     const options = { langPath, gzip: true, cacheMethod: "none", errorHandler: () => {} };
     const worker = await createWorker("eng", 1, options);
-    const read = async (data, area) => (await worker.recognize(data, area)).data.text;
+    const turn = tilt ? { rotateRadians: 0.01 } : {};
+    const read = async (data, area) => (await worker.recognize(data, { ...turn, ...area })).data.text;
     try {
       while (next < images.length) {
         const i = next++;
