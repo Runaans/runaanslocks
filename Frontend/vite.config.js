@@ -32,14 +32,16 @@ export default defineConfig(({ mode }) => {
       port: Number(env.PORT) || 5173,
     },
     build: {
-      rollupOptions: {
+      rolldownOptions: {
         output: {
           // Split the heaviest third-party code out of the app chunk so a copy
           // change does not invalidate the whole vendor bundle.
-          manualChunks: {
-            react: ['react', 'react-dom', 'react-router-dom'],
-            motion: ['framer-motion'],
-            carousel: ['react-slick', 'slick-carousel'],
+          codeSplitting: {
+            groups: [
+              { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
+              { name: 'motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/ },
+              { name: 'carousel', test: /node_modules[\\/](react-slick|slick-carousel)[\\/]/ },
+            ],
           },
         },
       },

@@ -12,6 +12,6 @@
   "dependencies": {
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "stripe": "^20.4.0"
+    "stripe": "^23.4.0"
   }
 }

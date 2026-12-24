@@ -1,8 +1,11 @@
-import Slider from "react-slick";
+import SliderModule from "react-slick";
 import { Star, Quote } from "lucide-react";
 import { TESTIMONIALS } from "../lib/content";
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
+
+// An older package: Vite 8 hands over its wrapper, with the component inside
+const Slider = SliderModule.default ?? SliderModule;
 
 const Stars = ({ label }) => (
   <div className="flex items-center gap-0.5" role="img" aria-label={label}>

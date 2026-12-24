@@ -1,4 +1,4 @@
-import CountUp from "react-countup";
+import CountUpModule from "react-countup";
 import { motion } from "framer-motion";
 import { CircleCheck, TrendingUp } from "lucide-react";
 import { STATS } from "../lib/content";
@@ -23,6 +23,9 @@ import Reveal from "./ui/Reveal";
 import SportIcon from "./ui/SportIcon";
 import DailyResults from "./DailyResults";
 import UnitsChart from "./UnitsChart";
+
+// An older package: Vite 8 hands over its wrapper, with the component inside
+const CountUp = CountUpModule.default ?? CountUpModule;
 
 const shortDay = (iso) => formatDate(iso, { month: "short", day: "numeric" });
 
