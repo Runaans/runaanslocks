@@ -68,7 +68,7 @@ const HeroScorecard = ({ className = "" }) => (
     <div className="flex items-center justify-between gap-4 px-6 py-4 text-sm">
       <p className="text-ink-subtle">Through {formatDate(UPDATED, { month: "short", day: "numeric" })}</p>
       <Link
-        to="/#results"
+        to="/record"
         className="group inline-flex items-center gap-1.5 font-semibold text-brand-300 transition-colors hover:text-brand-200"
       >
         Full record

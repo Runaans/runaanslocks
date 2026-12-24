@@ -32,9 +32,11 @@ Notable files:
   (cappers, features, reviews, pricing, FAQ).
 - `src/data/record.json`: every unit and win on the site. Written by `Bot/`, so
   never edit it by hand.
-- `src/components/Seo.jsx`: per-route title, description, canonical, social
-  card, and JSON-LD.
-- `vercel.json`: SPA rewrites and security headers (HSTS, CSP, and friends).
+- `src/lib/head.js`: per-page title, description, canonical, social card, and
+  JSON-LD.
+- `prerender.js`: after each build, writes every page in `PAGES` (`src/lib/site.js`)
+  as its own HTML file, plus `sitemap.xml`.
+- `vercel.json`: clean URLs and security headers (HSTS, CSP, and friends).
   The CSP allows only same-origin scripts plus Vercel Analytics; adding a pixel,
   chat widget, or embed means adding its origin here.
 

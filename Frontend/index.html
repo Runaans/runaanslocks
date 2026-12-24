@@ -7,50 +7,22 @@
 
     <link rel="icon" type="image/x-icon" href="/rl_transparent.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href="https://runaanslocks.com/" />
 
-    <!-- Defaults. Overridden per route by src/components/Seo.jsx -->
-    <title>Runaans Locks | Your Edge in Sports Betting</title>
-    <meta
-      name="description"
-      content="Free daily sports betting picks backed by data, transparent unit tracking, and a 150+ member Discord covering the NFL, NBA, MLB and NHL. Join free, no card required."
-    />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Runaans Locks" />
-    <meta property="og:title" content="Runaans Locks | Your Edge in Sports Betting" />
-    <meta
-      property="og:description"
-      content="Free daily sports betting picks backed by data, transparent unit tracking, and a 150+ member Discord covering the NFL, NBA, MLB and NHL."
-    />
-    <meta property="og:url" content="https://runaanslocks.com/" />
-    <meta property="og:image" content="https://runaanslocks.com/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Runaans Locks logo over a football field at night" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@RunaansLocks" />
-    <meta name="twitter:title" content="Runaans Locks | Your Edge in Sports Betting" />
-    <meta
-      name="twitter:description"
-      content="Free daily sports betting picks backed by data, transparent unit tracking, and a 150+ member Discord."
-    />
-    <meta name="twitter:image" content="https://runaanslocks.com/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Runaans Locks logo over a football field at night" />
+    <!-- page-head -->
 
     <!-- Whop Pixel, exactly as Whop provides it. The CSP in vercel.json allows
          this inline script by its sha256 hash, so any edit to it (even
          whitespace) needs a new hash there or the pixel will be blocked. -->
     <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_buQbPoEys0q9E3");whop.track("page");</script>
 
+    <!-- home-only -->
     <!-- The hero photo is the first thing seen, so it starts loading before the app does -->
     <link rel="preload" as="image" type="image/avif" href="/src/assets/stadium.avif" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="preload" as="image" type="image/avif" href="/src/assets/stadium-phone.avif" media="(max-width: 767px)" fetchpriority="high" />
+    <!-- /home-only -->
 
-    <!-- Sitewide structured data. Page-scoped schema (breadcrumbs, FAQ) is
-         injected per route by src/components/Seo.jsx -->
+    <!-- Sitewide structured data. Each page adds its own through
+         src/components/Seo.jsx -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -111,21 +83,23 @@
         ]
       }
     </script>
+    <!-- Without code running, nothing fades in, so show it all from the start -->
+    <noscript>
+      <style>
+        [style*="opacity:0"],
+        .live-total {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        #faq [role="region"] {
+          grid-template-rows: 1fr;
+          opacity: 1;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <div style="padding: 2rem; font-family: sans-serif; color: #f6f4fb; background: #08060d">
-        <h1>Runaans Locks</h1>
-        <p>
-          This site needs JavaScript enabled. You can still join the community
-          Discord directly at
-          <a href="https://whop.com/runaans-locks/" style="color: #d8b4fe"
-            >whop.com/runaans-locks</a
-          >.
-        </p>
-      </div>
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

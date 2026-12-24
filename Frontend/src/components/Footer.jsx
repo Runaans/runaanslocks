@@ -17,6 +17,10 @@ const FOOTER_NAV = [
   {
     heading: "Explore",
     links: [
+      { label: "Full record", to: "/record" },
+      { label: "Runaans", to: "/runaans" },
+      { label: "Gamba", to: "/gamba" },
+      { label: "Free NFL and NBA props", to: "/free-player-props-discord" },
       { label: "Features", to: "/#features" },
       { label: "Reviews", to: "/#reviews" },
       { label: "Pricing", to: "/#pricing" },
@@ -150,7 +154,8 @@ const Footer = () => (
         </p>
 
         <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-ink-subtle">
+          {/* On January 1 the page may still say last year until the next build */}
+          <p suppressHydrationWarning className="text-xs text-ink-subtle">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
           <p className="text-xs text-ink-subtle">

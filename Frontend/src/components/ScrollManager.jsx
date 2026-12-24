@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 /**
@@ -11,8 +11,12 @@ const ScrollManager = () => {
   // `key` changes on every navigation, so re-clicking the link you are already
   // on still scrolls back to that section.
   const { pathname, hash, key } = useLocation();
+  const firstLoad = useRef(true);
 
   useEffect(() => {
+    const arrived = firstLoad.current;
+    firstLoad.current = false;
+
     if (hash) {
       // Wait a frame so the target section exists before measuring it.
       const id = hash.slice(1);
@@ -21,6 +25,9 @@ const ScrollManager = () => {
       });
       return () => cancelAnimationFrame(raf);
     }
+
+    // The page is readable before this runs, so someone may already have scrolled
+    if (arrived) return undefined;
 
     // "instant" overrides the smooth scroll-behavior set on :root, because a route
     // change should land at the top immediately, not animate there.

@@ -82,4 +82,58 @@ export const dailyResults = lastDays(14).map((day) => {
   return { day, results, total: results.length ? sum(results.map((r) => r.units)) : null };
 });
 
+/** The first day with a result. */
+export const STARTED = cappers.map((c) => c.history[0][0]).sort()[0];
+
+/**
+ * Every month with a result, newest first, and every day in it. units holds each
+ * capper's own number, or nothing when they had no result that day or month.
+ */
+export const months = (() => {
+  const byMonth = {};
+  cappers.forEach((c) =>
+    Object.entries(c.daily).forEach(([day, units]) => {
+      const month = (byMonth[day.slice(0, 7)] ??= {});
+      (month[day] ??= {})[c.id] = units;
+    }),
+  );
+
+  return Object.keys(byMonth)
+    .sort()
+    .reverse()
+    .map((id) => {
+      const days = Object.keys(byMonth[id])
+        .sort()
+        .reverse()
+        .map((day) => ({ day, units: byMonth[id][day] }));
+      const units = Object.fromEntries(
+        cappers
+          .map((c) => [c.id, days.filter((d) => c.id in d.units).map((d) => d.units[c.id])])
+          .filter(([, played]) => played.length)
+          .map(([capper, played]) => [capper, sum(played)]),
+      );
+      return { id, days, units };
+    });
+})();
+
+/** True when a capper's number for that day is a weekly recap, not one day. */
+export const isWeekly = (id, day) => {
+  const { weekly } = capperById[id];
+  return Boolean(weekly) && day >= weekly.from && day <= weekly.to;
+};
+
+/** One capper's biggest and smallest day and month. Weekly recaps aren't days. */
+export const highsAndLows = (id) => {
+  const played = months.filter((m) => id in m.units);
+  const byUnits = (a, b) => b.units[id] - a.units[id];
+  const monthsRanked = [...played].sort(byUnits);
+  const daysRanked = played.flatMap((m) => m.days.filter((d) => id in d.units && !isWeekly(id, d.day))).sort(byUnits);
+  return {
+    bestDay: daysRanked[0],
+    worstDay: daysRanked.at(-1),
+    bestMonth: monthsRanked[0],
+    worstMonth: monthsRanked.at(-1),
+  };
+};
+
 export const recentWins = data.recentWins;

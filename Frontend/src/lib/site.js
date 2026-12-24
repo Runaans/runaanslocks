@@ -9,13 +9,15 @@
 export const SITE = {
   name: "Runaans Locks",
   shortName: "Runaans Locks",
-  // Canonical origin, no trailing slash. Also referenced by public/sitemap.xml
-  // and public/robots.txt. Update all three together if the domain changes.
+  // Canonical origin, no trailing slash. Also written in public/robots.txt and
+  // index.html, so change all three together.
   url: "https://runaanslocks.com",
   tagline: "Your edge in sports betting",
   description:
     "Runaans Locks is a free sports betting community with daily data-driven picks, transparent unit tracking, and 150+ members across the NFL, NBA, MLB and NHL.",
-  joinUrl: "https://whop.com/runaans-locks/",
+  whopUrl: "https://whop.com/runaans-locks/",
+  // The same page, tagged so Whop can tell which joins came from this site
+  joinUrl: "https://whop.com/runaans-locks/?utm_source=website",
   // How fast members can expect an answer. Surfaced in the contact section
   // and on the thank-you page.
   responsePromise: "We reply to every message within 24 hours.",
@@ -65,8 +67,21 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/#contact" },
 ];
 
-/** Routes included in sitemap.xml. Kept beside the router for easy auditing. */
-export const ROUTES = ["/", "/thank-you", "/privacy", "/terms"];
+/**
+ * Every page, which the build writes out as HTML and lists in sitemap.xml. A new
+ * route in App.jsx needs a line here too. Pages without a changed date show the
+ * record, so they change whenever it does.
+ */
+export const PAGES = [
+  { path: "/" },
+  { path: "/record" },
+  { path: "/runaans" },
+  { path: "/gamba" },
+  { path: "/free-player-props-discord" },
+  { path: "/thank-you", noindex: true },
+  { path: "/privacy", changed: "2026-12-24" },
+  { path: "/terms", changed: "2026-12-24" },
+];
 
 export const absoluteUrl = (path = "/") =>
   `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;

@@ -95,12 +95,14 @@ const useSeenOnce = (ref) => {
   return seen;
 };
 
-const UnitsChart = () => {
+/** Both cappers, or just the one whose id is given. */
+const UnitsChart = ({ only }) => {
   const wrapRef = useRef(null);
   const [width, setWidth] = useState(720);
   const [rangeId, setRangeId] = useState("all");
   const [hoverT, setHoverT] = useState(null);
   const drawn = useSeenOnce(wrapRef);
+  const shown = useMemo(() => SERIES.filter((s) => !only || s.capper.id === only), [only]);
 
   useLayoutEffect(() => {
     const el = wrapRef.current;
@@ -124,7 +126,7 @@ const UnitsChart = () => {
 
     // In a ranged view each line starts at the left edge with the value it
     // carried into the range, so the chart shows the change across it.
-    const series = SERIES.map((s) => {
+    const series = shown.map((s) => {
       const inside = s.points.filter((p) => p.t >= start);
       const carried = ranged ? valueAt(s.points, start) : null;
       const pts =
@@ -176,7 +178,7 @@ const UnitsChart = () => {
     return { series, ticks, xTicks, x, y, endY, times };
     // M, innerW and innerH all follow from width
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rangeId, width]);
+  }, [shown, rangeId, width]);
 
   const { series, ticks, xTicks, x, y, endY, times } = chart;
 
@@ -201,16 +203,16 @@ const UnitsChart = () => {
   // Month-end values for the screen reader table
   const table = useMemo(() => {
     const rows = new Map();
-    SERIES.forEach((s) =>
+    shown.forEach((s) =>
       s.points.forEach((p) => {
         const key = new Date(p.t).toLocaleDateString("en-US", { month: "long", year: "numeric" });
         rows.set(key, { ...(rows.get(key) ?? {}), [s.capper.id]: p.v });
       }),
     );
     return [...rows.entries()];
-  }, []);
+  }, [shown]);
 
-  if (SERIES.length === 0) return null;
+  if (shown.length === 0) return null;
 
   return (
     <div className="card relative overflow-hidden p-5 sm:p-7">
@@ -220,8 +222,8 @@ const UnitsChart = () => {
             <LineChart size={15} aria-hidden="true" />
             Units over time
           </h3>
-          <ul aria-label="Legend" className="flex items-center gap-4">
-            {SERIES.map((s) => (
+          <ul aria-label="Legend" className={shown.length > 1 ? "flex items-center gap-4" : "hidden"}>
+            {shown.map((s) => (
               <li key={s.capper.id} className="flex items-center gap-2 text-sm font-semibold text-ink-muted">
                 <span aria-hidden="true" className="h-0.5 w-4 rounded-full" style={{ background: s.color }} />
                 {s.capper.name}
@@ -259,7 +261,7 @@ const UnitsChart = () => {
           height={H}
           viewBox={`0 0 ${width} ${H}`}
           role="img"
-          aria-label={`Running all-time units for ${SERIES.map((s) => s.capper.name).join(" and ")}, by day.`}
+          aria-label={`Running all-time units for ${shown.map((s) => s.capper.name).join(" and ")}, by day.`}
           className="block touch-pan-y select-none"
           onPointerMove={onMove}
           onPointerDown={onMove}
@@ -430,7 +432,7 @@ const UnitsChart = () => {
         <thead>
           <tr>
             <th scope="col">Month</th>
-            {SERIES.map((s) => (
+            {shown.map((s) => (
               <th key={s.capper.id} scope="col">
                 {s.capper.name}
               </th>
@@ -441,7 +443,7 @@ const UnitsChart = () => {
           {table.map(([month, values]) => (
             <tr key={month}>
               <th scope="row">{month}</th>
-              {SERIES.map((s) => (
+              {shown.map((s) => (
                 <td key={s.capper.id}>{s.capper.id in values ? formatUnits(values[s.capper.id]) : "No recap"}</td>
               ))}
             </tr>

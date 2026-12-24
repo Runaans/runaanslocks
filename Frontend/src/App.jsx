@@ -10,6 +10,9 @@ import Home from "./pages/Home";
 import ThankYou from "./pages/ThankYou";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import Record from "./pages/Record";
+import Capper from "./pages/Capper";
+import Props from "./pages/Props";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -22,6 +25,10 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="record" element={<Record />} />
+          <Route path="runaans" element={<Capper key="runaans" id="runaans" />} />
+          <Route path="gamba" element={<Capper key="gamba" id="gamba" />} />
+          <Route path="free-player-props-discord" element={<Props />} />
           <Route path="thank-you" element={<ThankYou />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />

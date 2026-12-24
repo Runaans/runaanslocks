@@ -13,7 +13,7 @@ import avatarHavon from "../assets/havon1.avif";
 export const STATS = [
   { id: "cappers", value: 2, label: "Expert cappers", suffix: "" },
   { id: "members", value: 150, label: "Community members", suffix: "+" },
-  { id: "winnings", value: 10000, label: "In member winnings", prefix: "$", suffix: "+", separator: "," },
+  { id: "winnings", value: 10000, label: "In member winnings", prefix: "$", suffix: "+" },
 ];
 
 /**
@@ -26,6 +26,7 @@ export const CAPPERS = [
     id: "runaans",
     name: "Runaans",
     role: "Owner",
+    about: "Runaans owns the server and posts football, basketball and soccer. Mostly single player props.",
     sports: ["Football", "Basketball", "Soccer"],
     accent: "violet",
   },
@@ -33,7 +34,10 @@ export const CAPPERS = [
     id: "gamba",
     name: "Gamba",
     role: "Capper",
+    about: "Gamba posts NFL and NBA player props, stacked into parlays at long odds.",
     sports: ["Football", "Basketball"],
+    // Between these days Gamba posted one recap a week instead of one a day
+    weekly: { from: "2025-12-01", to: "2026-03-29" },
     accent: "gold",
   },
 ];

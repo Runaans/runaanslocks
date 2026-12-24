@@ -11,12 +11,17 @@ import ErrorBoundary from "./components/ErrorBoundary";
 // domain root or from a sub-path.
 const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const app = (
   <React.StrictMode>
     <ErrorBoundary>
       <BrowserRouter basename={basename || "/"}>
         <App />
       </BrowserRouter>
     </ErrorBoundary>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+// The build puts each page's HTML in the root. The dev server leaves it empty.
+if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, app);
+else ReactDOM.createRoot(root).render(app);

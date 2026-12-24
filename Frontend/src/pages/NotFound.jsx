@@ -6,6 +6,7 @@ import { SITE } from "../lib/site";
 
 const SUGGESTIONS = [
   { label: "Home", to: "/", desc: "Picks, pricing, and what the community does" },
+  { label: "Full record", to: "/record", desc: "Every result, wins and losses" },
   { label: "Reviews", to: "/#reviews", desc: "What members say about the server" },
   { label: "Pricing", to: "/#pricing", desc: "Free forever, plus what's coming" },
   { label: "FAQ", to: "/#faq", desc: "Joining, posting times, sportsbooks" },
