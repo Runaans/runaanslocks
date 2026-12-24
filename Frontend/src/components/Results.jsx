@@ -16,7 +16,7 @@ import {
 import { accentOf } from "../lib/accents";
 import { fadeUp } from "../utility/animation";
 import Container from "./ui/Container";
-import CapperBadge from "./ui/CapperBadge";
+import CapperAvatar from "./ui/CapperAvatar";
 import LiveDot from "./ui/LiveDot";
 import LiveUnits from "./ui/LiveUnits";
 import Reveal from "./ui/Reveal";
@@ -91,7 +91,7 @@ const CapperCard = ({ capper }) => {
       />
 
       <div className="flex items-center gap-4">
-        <CapperBadge capper={capper} size="lg" />
+        <CapperAvatar capper={capper} size="lg" />
         <div className="min-w-0 flex-1">
           <h3 className="text-xl font-extrabold text-ink">{capper.name}</h3>
           <p className={`text-xs font-bold tracking-[0.14em] uppercase ${accent.text}`}>
