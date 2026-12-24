@@ -5,16 +5,22 @@ import {
   easternDay,
   gambaRecord,
   looksLikeRecap,
+  lostDays,
+  lostPlays,
   parseDate,
   parseRecap,
   parseSheet,
   parseUnits,
   recentWins,
   runaansRecord,
-  sheetProblem,
 } from "./record.mjs";
 
 const row = (date, sport, pick, win, profit, odds = "") => [date, sport, pick, "1.00", odds, win, "", "", profit];
+const HEAD = [
+  ["Date", "Capper", "Selection", "Stake", "Odds", "Win", "", "Bet Result", ""],
+  ["", "", "", "", "", "", "", "Payout", "Profit / Loss"],
+];
+const sheet = (rows, today = "2026-12-21") => parseSheet([...HEAD, ...rows], today);
 const recap = (date, day, month, year, all) =>
   `**${date}: ${day}u**\n**This month: ${month}u**\n**This year: ${year}u**\n**All time: ${all}u**`;
 const BASE = { "2026-12-20": 271.23 };
@@ -28,7 +34,7 @@ test("dates and units in every style the sheet uses", () => {
 });
 
 test("sheet: settled plays count, open plays and blank rows do not", () => {
-  const { plays, problems } = parseSheet(
+  const { plays, problems } = sheet(
     [
       ["", "", "", "", "", "", "", "0.00", "0.00"],
       row("12/20/2026", "🏈", "Olave ATD", "W", "0.50", "+200"),
@@ -36,7 +42,6 @@ test("sheet: settled plays count, open plays and blank rows do not", () => {
       row("12/21/2026", "🏀", "Kolek 10+ Points", "", "0.00"),
       row("12/21/2026", "⚽", "Messi 1+ SOT", "", "1.00"),
     ],
-    "2026-12-21",
   );
   assert.deepEqual(problems, []);
   assert.deepEqual(plays.map((p) => p.result), ["W", "L", "W"]);
@@ -46,25 +51,48 @@ test("sheet: settled plays count, open plays and blank rows do not", () => {
   assert.deepEqual(r.sports.find((s) => s.id === "football"), { id: "football", plays: 1, wins: 1, units: 0.5 });
 });
 
-test("sheet: a mistyped date is left out and reported by row number only", () => {
-  const { plays, problems } = parseSheet(
-    [row("12/21/2062", "🏈", "Secret pick", "W", "1.00"), row("12/2x/2026", "🏈", "Secret pick", "W", "1.00")],
-    "2026-12-21",
-  );
-  assert.equal(plays.length, 0);
-  assert.equal(problems.length, 2);
-  assert.ok(problems[0].includes("row 12") && !problems.join().includes("Secret"));
+test("sheet: every kind of broken row is reported by number, never by content", () => {
+  const good = row("12/21/2026", "🏈", "Olave ATD", "W", "0.50");
+  const broken = {
+    "date typo": row("12/2x/2026", "🏈", "Secret pick", "L", "-5.00"),
+    "date in the future": row("12/21/2062", "🏈", "Secret pick", "W", "1.00"),
+    "last year typed in January": row("1/2/2026", "🏈", "Secret pick", "W", "1.00"),
+    "no date": row("", "🏈", "Secret pick", "L", "-1.00"),
+    "no selection": row("12/21/2026", "🏈", "", "L", "-1.00"),
+    "currency profit": row("12/21/2026", "🏈", "Secret pick", "W", "$1.00"),
+    "formula error": row("12/21/2026", "🏈", "Secret pick", "L", "#REF!"),
+    "open play with a formula error": row("12/21/2026", "🏈", "Secret pick", "", "#REF!"),
+    "odd mark": row("12/21/2026", "🏈", "Secret pick", "Won", "1.00"),
+    "loss that pays": row("12/21/2026", "🏈", "Secret pick", "L", "1.00"),
+    "win that costs": row("12/21/2026", "🏈", "Secret pick", "W", "-1.00"),
+  };
+  for (const [name, bad] of Object.entries(broken)) {
+    const { problems } = sheet([good, bad]);
+    assert.equal(problems.length, 1, name);
+    assert.match(problems[0], /^Sheet row 13 /, name);
+    assert.doesNotMatch(problems[0], /Secret/, name);
+  }
 });
 
-test("sheet: a cleared or half loaded sheet is refused", () => {
-  const previous = { cappers: { runaans: { plays: 1780 } } };
-  assert.ok(sheetProblem([], null));
-  assert.ok(sheetProblem(Array(900).fill({}), previous));
-  assert.equal(sheetProblem(Array(1779).fill({}), previous), null);
+test("sheet: a moved column or a deleted row above the header is refused", () => {
+  const wider = HEAD.map((r) => [...r.slice(0, 6), "", ...r.slice(6)]);
+  assert.equal(parseSheet([...wider, row("12/21/2026", "🏈", "Olave ATD", "W", "0.50")], "2026-12-21").problems.length, 1);
+  assert.equal(parseSheet([HEAD[1]], "2026-12-21").problems.length, 1);
+  assert.equal(parseSheet([], "2026-12-21").problems.length, 1);
+});
+
+test("published results can be added to and corrected, not lost", () => {
+  const published = { plays: 1780, history: { "2026-12-20": 1, "2026-12-21": 2 } };
+  assert.equal(lostDays("Gamba", { history: { ...published.history, "2026-12-22": 3 } }, published), null);
+  assert.equal(lostDays("Gamba", { history: { "2026-12-20": 1, "2026-12-21": 5 } }, published), null);
+  assert.match(lostDays("Gamba", { history: { "2026-12-20": 1 } }, published), /2026-12-21/);
+  assert.equal(lostPlays({ plays: 1779 }, published), null);
+  assert.ok(lostPlays({ plays: 1770 }, published));
+  assert.equal(lostDays("Gamba", { history: {} }, undefined), null);
 });
 
 test("recent wins: newest first, biggest first, only picks with a real name", () => {
-  const { plays } = parseSheet(
+  const { plays } = sheet(
     [
       row("12/19/2026", "🏈", "Shakir 5+ Receptions", "W", "1.00", "+100"),
       row("12/20/2026", "🏈", "Olave ATD", "W", "0.50", "+200"),
@@ -72,7 +100,6 @@ test("recent wins: newest first, biggest first, only picks with a real name", ()
       row("12/20/2026", "🏈", "FD Boosted Play", "W", "2.41", "+964"),
       row("12/20/2026", "🏈", "Tucker Over 76.5 RR", "L", "-1.13"),
     ],
-    "2026-12-21",
   );
   assert.deepEqual(recentWins(plays).map((w) => w.pick), [
     "Gibbs Over 84.5 Rushing Yards",
@@ -125,6 +152,37 @@ test("gamba: a typo in the newest total is held, then dropped once the next reca
   assert.deepEqual(healed.problems, []);
   assert.equal(healed.record.allTime, 281.54);
   assert.equal(healed.record.history["2026-12-22"], undefined);
+});
+
+test("gamba: a wrong month or year total is held too", () => {
+  const good = { at: "2026-12-22T06:00:00Z", content: recap("12/21/2026", "-9.40", "+50.89", "+251.57", "+261.83") };
+  for (const [month, year] of [["+643.9", "+265.07"], ["+64,39", "+265.07"], ["+64.39", "+365.07"]]) {
+    const typo = { at: "2026-12-23T06:00:00Z", content: recap("12/22/2026", "+13.50", month, year, "+275.33") };
+    const { record, problems } = gambaRecord(BASE, [good, typo]);
+    assert.equal(record.month, 50.89);
+    assert.equal(problems.length, 1);
+  }
+});
+
+test("gamba: a recap posted under an older day can't replace that day", () => {
+  const posts = [
+    { at: "2026-12-22T06:00:00Z", content: recap("12/21/2026", "-9.40", "+50.89", "+251.57", "+261.83") },
+    { at: "2026-12-23T06:00:00Z", content: recap("12/22/2026", "+13.50", "+64.39", "+265.07", "+275.33") },
+  ];
+  const published = gambaRecord(BASE, posts).record;
+  const slip = { at: "2026-12-24T06:00:00Z", content: recap("12/22/2026", "+5.21", "+69.60", "+270.28", "+280.54") };
+  assert.ok(lostDays("Gamba", gambaRecord(BASE, [...posts, slip]).record, published));
+  // Ten days off reads as a typo instead of touching the 12th
+  assert.equal(parseRecap(recap("12/12/2026", "+5.21", "+69.60", "+270.28", "+280.54"), slip.at), null);
+});
+
+test("gamba: the month and year start over", () => {
+  const { record, problems } = gambaRecord(BASE, [
+    { at: "2027-01-01T06:00:00Z", content: recap("12/31/2026", "+1.00", "+61.29", "+261.97", "+272.23") },
+    { at: "2027-01-02T06:00:00Z", content: recap("1/1/2027", "-2.00", "-2.00", "-2.00", "+270.23") },
+  ]);
+  assert.deepEqual(problems, []);
+  assert.deepEqual([record.updated, record.month, record.year, record.allTime], ["2027-01-01", -2, -2, 270.23]);
 });
 
 test("gamba: an unreadable newest post keeps the last good numbers and says so", () => {

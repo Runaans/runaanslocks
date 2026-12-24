@@ -51,29 +51,53 @@ const SPORTS = [
 
 const sportOf = (cell) => SPORTS.find((s) => cell.includes(s.mark))?.id ?? "other";
 
-/** Columns: date, sport, selection, stake, odds, win, (blank), payout, profit. */
-export const parseSheet = (rows, today, firstRow = 12) => {
+const SETTLED = { W: (n) => n > 0, L: (n) => n < 0, P: (n) => n === 0 };
+
+/**
+ * Reads the sheet from its header row down. Columns: date, sport, selection,
+ * stake, odds, win, (blank), payout, profit.
+ *
+ * Any row that doesn't add up is a problem, and a sheet with a problem is not
+ * published: leaving a row out, or guessing at it, would change the total.
+ * Problems name the row and never quote it, because the logs are public.
+ */
+export const parseSheet = (rows, today, headerRow = 10) => {
+  const cellsOf = (row) => (n) => String(row?.[n] ?? "").trim();
+  const top = cellsOf(rows[0]);
+  const under = cellsOf(rows[1]);
+  if (top(0) !== "Date" || top(2) !== "Selection" || top(5) !== "Win" || !under(8).startsWith("Profit")) {
+    return { plays: [], problems: ["The picks sheet's columns or header rows have moved."] };
+  }
+
   const plays = [];
   const problems = [];
+  let newest = "";
 
-  rows.forEach((row, i) => {
-    const cell = (n) => String(row[n] ?? "").trim();
-    if (!cell(0) || !cell(2)) return;
+  rows.slice(2).forEach((row, i) => {
+    const cell = cellsOf(row);
+    const wrong = (why) => problems.push(`Sheet row ${headerRow + 2 + i} ${why}.`);
+    const mark = cell(5).toUpperCase();
+    const profit = parseUnits(cell(8));
 
-    const date = parseDate(cell(0));
-    if (!date || date > addDays(today, 1)) {
-      problems.push(`Sheet row ${firstRow + i} has a date that can't be right, so it was left out.`);
+    if (!cell(0) || !cell(2)) {
+      if (mark || profit) wrong("has a result but no date or no selection");
       return;
     }
 
-    const profit = parseUnits(cell(8));
-    const mark = cell(5).toUpperCase();
-    let result = ["W", "L", "P"].includes(mark) ? mark : null;
-    if (!result && profit) result = profit > 0 ? "W" : "L";
-    // No result and no profit yet: the play is still open.
-    if (!result) return;
+    const date = parseDate(cell(0));
+    if (!date || date > addDays(today, 1)) return wrong("has a date that can't be right");
+    // The sheet runs in date order, so a big step back is a mistyped year or month
+    if (newest && date < addDays(newest, -14)) return wrong("is dated long before the rows above it");
+    if (date > newest) newest = date;
 
-    plays.push({ date, sport: sportOf(cell(1)), pick: cell(2), odds: cell(4), result, profit: profit ?? 0 });
+    // No result and no profit yet: the play is still open
+    if (!mark && (profit === 0 || cell(8) === "")) return;
+    if (profit === null) return wrong("has a profit that can't be read");
+    const result = mark || (profit > 0 ? "W" : "L");
+    if (!SETTLED[result]) return wrong("has a Win mark that isn't W, L or P");
+    if (!SETTLED[result](profit)) return wrong("has a profit that doesn't match its Win mark");
+
+    plays.push({ date, sport: sportOf(cell(1)), pick: cell(2), odds: cell(4), result, profit });
   });
 
   return { plays, problems };
@@ -150,7 +174,8 @@ export const parseRecap = (content, postedAt) => {
   let date = [y, y - 1].map((yr) => realDate(yr, +m[1], +m[2])).find((d) => d && d <= addDays(posted, 1));
   if (!date) return null;
   if (date > posted) date = posted;
-  if (date < addDays(posted, -14)) return null;
+  // Recaps go up within a day or so. Anything older is a mistyped date.
+  if (date < addDays(posted, -4)) return null;
 
   const recap = {
     date,
@@ -162,11 +187,21 @@ export const parseRecap = (content, postedAt) => {
   return Object.values(recap).includes(null) ? null : recap;
 };
 
-const agrees = (before, recap) => Math.abs(before + recap.day - recap.allTime) <= 1;
+/** True when every total follows from the recap before it. */
+const follows = (before, recap) => {
+  const same = (length) => before.date.slice(0, length) === recap.date.slice(0, length);
+  const near = (total, was) => Math.abs(was + recap.day - total) <= 0.05;
+  return (
+    near(recap.allTime, before.allTime) &&
+    // The baseline only holds all-time totals
+    (before.month === undefined ||
+      (near(recap.month, same(7) ? before.month : 0) && near(recap.year, same(4) ? before.year : 0)))
+  );
+};
 
 /**
- * Adds every recap since the baseline. A recap counts once its total follows
- * from the one before it. If it doesn't (a typo, or a recap that was never
+ * Adds every recap since the baseline. A recap counts once its totals follow
+ * from the one before it. If they don't (a typo, or a recap that was never
  * posted), it waits until the next recap carries on from it or it gets fixed.
  */
 export const gambaRecord = (baseline, posts) => {
@@ -188,21 +223,20 @@ export const gambaRecord = (baseline, posts) => {
 
   const recaps = [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date));
   const history = { ...baseline };
-  let prev = Object.values(baseline).at(-1);
-  let last = null;
+  const [startDate, startTotal] = Object.entries(baseline).at(-1);
+  let last = { date: startDate, allTime: startTotal };
 
   recaps.forEach((recap, i) => {
     const next = recaps[i + 1];
-    if (agrees(prev, recap) || (next && agrees(recap.allTime, next))) {
+    if (follows(last, recap) || (next && follows(recap, next))) {
       history[recap.date] = round2(recap.allTime);
-      prev = recap.allTime;
       last = recap;
     } else if (!next) {
       problems.push(`Gamba's ${recap.date} totals don't follow from the recap before, so they're on hold.`);
     }
   });
 
-  if (!last) throw new Error("No usable Gamba recap was found.");
+  if (last.month === undefined) throw new Error("No usable Gamba recap was found.");
 
   return {
     record: {
@@ -214,6 +248,29 @@ export const gambaRecord = (baseline, posts) => {
     },
     problems,
   };
+};
+
+/* Against what is already published ---------------------------------------- */
+
+/**
+ * A capper's new numbers may add days and correct old ones, but they can't
+ * lose days that are already on the site. If that is really intended, run the
+ * workflow by hand with "accept" ticked.
+ */
+export const lostDays = (name, record, published) => {
+  if (!published) return null;
+  const gone = Object.keys(published.history).filter((day) => !(day in record.history));
+  return gone.length > 0
+    ? `${name}'s ${gone.at(-1)} result is on the site but gone from the source, so nothing of ${name}'s was changed.`
+    : null;
+};
+
+/** The same for picks: one or two removed is a correction, more is an accident. */
+export const lostPlays = (record, published) => {
+  const before = published?.plays ?? 0;
+  return record.plays < before - 3
+    ? `The picks sheet dropped from ${before} settled plays to ${record.plays}, so nothing of Runaans's was changed.`
+    : null;
 };
 
 /* Both together ------------------------------------------------------------ */
@@ -230,13 +287,4 @@ export const buildRecord = (runaans, gamba, wins) => {
     year: r.updated.slice(0, 4) === updated.slice(0, 4) ? r.year : 0,
   });
   return { updated, cappers: { runaans: align(runaans), gamba: align(gamba) }, recentWins: wins };
-};
-
-/** Stops a cleared or half loaded sheet from wiping the record. */
-export const sheetProblem = (plays, previous) => {
-  if (plays.length === 0) return "The picks sheet came back empty.";
-  const before = previous?.cappers?.runaans?.plays ?? 0;
-  return plays.length < before - 25
-    ? `The picks sheet dropped from ${before} settled plays to ${plays.length}.`
-    : null;
 };

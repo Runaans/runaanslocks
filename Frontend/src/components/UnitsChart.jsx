@@ -72,9 +72,10 @@ const SERIES = cappers
 const LAST_T = Math.max(...SERIES.map((s) => s.points.at(-1).t));
 const LATEST_YEAR = new Date(LAST_T).getFullYear();
 
+// The year starts from the Dec 31 total, so it has a line to draw from Jan 1
 const RANGES = [
   { id: "all", label: "All time", start: -Infinity },
-  { id: "year", label: String(LATEST_YEAR), start: new Date(LATEST_YEAR, 0, 1).getTime() },
+  { id: "year", label: String(LATEST_YEAR), start: new Date(LATEST_YEAR, 0, 0).getTime() },
   { id: "90d", label: "90 days", start: LAST_T - 90 * DAY },
 ];
 

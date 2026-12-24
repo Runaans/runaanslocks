@@ -54,7 +54,11 @@ Discord, and it runs on GitHub, so no PC has to be on.
 - **Update right now:** Actions tab, "Update record", "Run workflow".
 - **When something can't be read** (a typo in a recap, a broken date, a cleared
   sheet) the site keeps the last good numbers, the run fails, and GitHub emails
-  the owner. Fix the post or the row and the next run picks it up.
+  the owner. The run names the row or the recap. Fix it and the next run picks
+  it up.
+- **When results were removed on purpose,** the run holds back too, so an
+  accident can't erase history. Run the workflow by hand with "Accept removed
+  results" ticked.
 - **Gamba's recap format:** `12/23/2026: +5.21u`, then `This month:`,
   `This year:` and `All time:` lines.
 - **Tests:** `node --test Bot/record.test.mjs`

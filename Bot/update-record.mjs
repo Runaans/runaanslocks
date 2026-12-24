@@ -8,8 +8,8 @@
  * service account JSON itself) or GOOGLE_CREDENTIALS_FILE (a path to it).
  * It only ever reads from the sheet and Discord.
  *
- * If one source is unreadable, that capper keeps the numbers already on the
- * site and the run reports a problem. This repo's logs are public, so nothing
+ * If a source can't be read, or something in it doesn't add up, that capper
+ * keeps the numbers already on the site and the run reports a problem. This repo's logs are public, so nothing
  * from the sheet itself is printed.
  */
 import { createSign } from "node:crypto";
@@ -18,17 +18,18 @@ import {
   buildRecord,
   easternDay,
   gambaRecord,
+  lostDays,
+  lostPlays,
   parseSheet,
   recentWins,
   runaansRecord,
-  sheetProblem,
 } from "./record.mjs";
 
 const OUT = new URL("../Frontend/src/data/record.json", import.meta.url);
 const BASELINE = new URL("./gamba-baseline.json", import.meta.url);
 
 const SHEET_TAB = "TOKEN PICKS";
-const FIRST_ROW = 12;
+const HEADER_ROW = 10;
 
 const GAMBA_CHANNEL = "1414467955546263685";
 // Only this account's posts count, so nobody else in the channel can move the numbers
@@ -89,7 +90,7 @@ const googleToken = async () => {
 
 const readSheet = async () => {
   const id = need("SPREADSHEET_ID");
-  const range = encodeURIComponent(`${SHEET_TAB}!A${FIRST_ROW}:I`);
+  const range = encodeURIComponent(`${SHEET_TAB}!A${HEADER_ROW}:I`);
   const { values = [] } = await request(
     "The picks sheet",
     `https://sheets.googleapis.com/v4/spreadsheets/${id}/values/${range}`,
@@ -117,8 +118,15 @@ const readGambaPosts = async () => {
   }
 };
 
+// Ticked by hand on the workflow when results were removed on purpose
+const accept = process.env.ACCEPT === "true";
+
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
 const problems = [];
+
+const hold = (reason) => {
+  if (reason && !accept) throw new Error(reason);
+};
 
 /** A source that fails keeps its last published numbers. */
 const orPrevious = async (load, fallback) => {
@@ -132,20 +140,24 @@ const orPrevious = async (load, fallback) => {
 };
 
 const runaans = await orPrevious(async () => {
-  const { plays, problems: found } = parseSheet(await readSheet(), easternDay(Date.now()), FIRST_ROW);
-  const wrong = sheetProblem(plays, previous);
-  if (wrong) throw new Error(wrong);
-  problems.push(...found);
-  return { record: runaansRecord(plays), wins: recentWins(plays) };
+  const { plays, problems: found } = parseSheet(await readSheet(), easternDay(Date.now()), HEADER_ROW);
+  // Never publish around a bad row, accepted or not
+  if (found.length) throw new Error(found.slice(0, 5).join(" "));
+  if (plays.length === 0) throw new Error("The picks sheet came back empty.");
+  const next = runaansRecord(plays);
+  hold(lostPlays(next, previous?.cappers.runaans));
+  hold(lostDays("Runaans", next, previous?.cappers.runaans));
+  return { record: next, wins: recentWins(plays) };
 }, previous && { record: previous.cappers.runaans, wins: previous.recentWins });
 
 const gamba = await orPrevious(async () => {
-  const { record, problems: found } = gambaRecord(
+  const { record: next, problems: found } = gambaRecord(
     JSON.parse(readFileSync(BASELINE, "utf8")),
     await readGambaPosts(),
   );
   problems.push(...found);
-  return record;
+  hold(lostDays("Gamba", next, previous?.cappers.gamba));
+  return next;
 }, previous?.cappers.gamba);
 
 const record = buildRecord(runaans.record, gamba, runaans.wins);

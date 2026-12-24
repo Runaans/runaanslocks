@@ -7,6 +7,11 @@ on:
     # Every four hours, from 9pm Eastern onward (times are UTC)
     - cron: "23 1-21/4 * * *"
   workflow_dispatch:
+    inputs:
+      accept:
+        description: Accept removed results (only after checking the sheet and the recaps)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,6 +33,7 @@ jobs:
         id: record
         run: node Bot/update-record.mjs
         env:
+          ACCEPT: ${{ inputs.accept }}
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
