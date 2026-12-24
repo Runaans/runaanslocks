@@ -5,7 +5,7 @@ import { accentOf } from "../lib/accents";
 
 const DAY = 86_400_000;
 
-/** After this long with no bets the line stops, and picks up at the next one. */
+/** After this long with no bets, the total is drawn flat until the next one. */
 const GAP_DAYS = 21;
 
 const toTime = (iso) => {
@@ -26,16 +26,6 @@ const valueAt = (points, t) => {
   return v;
 };
 
-/** Like valueAt, but null inside a break in recaps rather than a stale figure. */
-const postedValueAt = (points, t) => {
-  let last = null;
-  for (const p of points) {
-    if (p.t > t) break;
-    last = p;
-  }
-  return last && t - last.t <= GAP_DAYS * DAY ? last.v : null;
-};
-
 /** Round axis ticks (1, 2, 2.5 or 5 times a power of ten) covering min..max. */
 const niceTicks = (min, max, count = 4) => {
   const raw = (max - min || 1) / count;
@@ -48,15 +38,11 @@ const niceTicks = (min, max, count = 4) => {
   return ticks;
 };
 
-/** Splits a series into runs, breaking wherever betting stopped for a while. */
-const segment = (pts) => {
-  const runs = [[pts[0]]];
-  for (let i = 1; i < pts.length; i++) {
-    if (pts[i].t - pts[i - 1].t > GAP_DAYS * DAY) runs.push([]);
-    runs.at(-1).push(pts[i]);
-  }
-  return runs;
-};
+/** Holds the total level through a long break, since no bets means no change. */
+const holdLevel = (pts) =>
+  pts.flatMap((p, i) =>
+    i > 0 && p.t - pts[i - 1].t > GAP_DAYS * DAY ? [{ t: p.t - DAY, v: pts[i - 1].v }, p] : [p],
+  );
 
 /**
  * Time with the breaks nobody bet in cut down to a few days, so the chart has
@@ -207,7 +193,7 @@ const UnitsChart = () => {
     hoverT == null
       ? null
       : series
-          .map((s) => ({ s, v: postedValueAt(s.pts, hoverT) }))
+          .map((s) => ({ s, v: valueAt(s.pts, hoverT) }))
           .filter((h) => h.v != null);
   const hoverX = hoverT == null ? 0 : x(hoverT);
   const tipLeft = Math.min(Math.max(hoverX, 90), width - 90);
@@ -334,36 +320,28 @@ const UnitsChart = () => {
 
           {/* Series */}
           {series.map((s) => {
-            const runs = segment(s.pts);
-            const line = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
+            const pts = holdLevel(s.pts);
+            const line = pts.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
             // The y axis always includes zero, so areas fill down to it
             const base = y(0).toFixed(1);
 
             return (
               <g key={s.capper.id}>
-                {runs.map((run, i) =>
-                  run.length > 1 ? (
-                    <path
-                      key={`a${i}`}
-                      d={`${line(run)}L${x(run.at(-1).t).toFixed(1)},${base}L${x(run[0].t).toFixed(1)},${base}Z`}
-                      fill={`url(#fill-${s.capper.id})`}
-                      className="chart-area"
-                    />
-                  ) : null,
-                )}
-                {runs.map((run, i) => (
-                  <path
-                    key={`l${i}`}
-                    d={line(run)}
-                    pathLength="1"
-                    fill="none"
-                    stroke={s.color}
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                    strokeLinecap="round"
-                    className="chart-line"
-                  />
-                ))}
+                <path
+                  d={`${line}L${x(pts.at(-1).t).toFixed(1)},${base}L${x(pts[0].t).toFixed(1)},${base}Z`}
+                  fill={`url(#fill-${s.capper.id})`}
+                  className="chart-area"
+                />
+                <path
+                  d={line}
+                  pathLength="1"
+                  fill="none"
+                  stroke={s.color}
+                  strokeWidth="2.25"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                  className="chart-line"
+                />
 
                 {/* End marker and direct label. The ring keeps pulsing: this is
                     where the next result lands. */}

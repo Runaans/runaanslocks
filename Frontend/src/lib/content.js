@@ -63,7 +63,7 @@ export const FEATURES = [
   {
     id: "value",
     title: "Consistent value",
-    desc: "From player props to game lines, we hunt the spots sportsbooks misprice instead of chasing parlays.",
+    desc: "From player props to game lines, we hunt the spots sportsbooks misprice.",
     icon: "trending",
     tone: "emerald",
   },
@@ -192,9 +192,5 @@ export const FAQS = [
   {
     q: "Do you guarantee wins?",
     a: "No, and you should be sceptical of anyone who does. Sports betting carries real risk and losing stretches are part of it. We focus on finding value and staying disciplined over a long sample, never on guaranteed outcomes. Only bet what you can afford to lose.",
-  },
-  {
-    q: "How fast do you respond to questions?",
-    a: "We reply to every message within 24 hours, whether you reach us in the Discord or through our social channels.",
   },
 ];

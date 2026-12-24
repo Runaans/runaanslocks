@@ -55,7 +55,7 @@ const HeroScorecard = ({ className = "" }) => (
           <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-5">
             {PERIODS.map((p) => (
               <div key={p.id}>
-                <dt className="text-xs font-medium text-ink-subtle">{p.label}</dt>
+                <dt className="text-xs font-semibold text-brand-300">{p.label}</dt>
                 <dd className={`mt-1 font-display text-sm font-bold tabular-nums ${unitsTone(combined.periods[p.id])}`}>
                   {formatUnits(combined.periods[p.id])}
                 </dd>

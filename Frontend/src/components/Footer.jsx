@@ -85,7 +85,7 @@ const Footer = () => (
         {/* Link columns */}
         {FOOTER_NAV.map((column) => (
           <nav key={column.heading} aria-label={column.heading}>
-            <h2 className="text-xs font-bold tracking-[0.14em] text-ink-subtle uppercase">
+            <h2 className="label">
               {column.heading}
             </h2>
             <ul className="mt-4 flex flex-col gap-2.5">
@@ -109,7 +109,7 @@ const Footer = () => (
         <div>
           <p className="font-semibold text-ink">Ready to tail your first pick?</p>
           <p className="mt-1 text-sm text-ink-muted">
-            {SITE.responsePromise} Joining takes under a minute.
+            Joining takes under a minute.
           </p>
         </div>
 

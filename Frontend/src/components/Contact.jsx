@@ -41,8 +41,8 @@ const Contact = () => (
   <Section id="contact">
     <SectionHeading
       eyebrow="Contact"
-      title="Talk to a real person"
-      lead="No ticket queue and no bot. Reach out on whichever channel you already use."
+      title="Talk to a"
+      outline="real person"
     />
 
     {/* Response time promise */}

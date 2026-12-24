@@ -59,8 +59,9 @@ const Reviews = () => (
   <Section id="reviews" className="bg-surface-1">
     <SectionHeading
       eyebrow="Reviews"
-      title="What members actually say"
-      lead={`Unedited feedback from the Runaans Locks Discord. All ${TESTIMONIALS.length} reviews, good lines and messy ones alike.`}
+      title="What members"
+      outline="actually say"
+      lead="Unedited feedback from the Runaans Locks Discord."
     />
 
     {/* Mobile: a simple stack reads better than a carousel on a narrow screen */}

@@ -1,9 +1,13 @@
 import Reveal from "./Reveal";
 
-/** Eyebrow + title + optional lead paragraph, used by every landing section. */
+/**
+ * Eyebrow + title + optional lead paragraph, used by every landing section.
+ * outline is the second half of the title, drawn as an outline.
+ */
 const SectionHeading = ({
   eyebrow,
   title,
+  outline,
   lead,
   align = "center",
   className = "",
@@ -13,16 +17,17 @@ const SectionHeading = ({
 
   return (
     <Reveal
-      className={`${centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`}
+      className={`${centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} ${className}`}
     >
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
 
-      <Tag className="mt-4 text-3xl font-extrabold tracking-tight text-balance text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+      <Tag className="headline mt-4 text-4xl text-ink sm:text-5xl lg:text-6xl">
         {title}
+        {outline && <span className="headline-outline block">{outline}</span>}
       </Tag>
 
       {lead && (
-        <p className="mt-4 text-base leading-relaxed text-pretty text-ink-muted sm:text-lg">
+        <p className="mt-5 text-base leading-relaxed text-pretty text-ink-muted sm:text-lg">
           {lead}
         </p>
       )}

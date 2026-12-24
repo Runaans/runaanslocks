@@ -48,7 +48,7 @@ const Herobar = () => (
           {SITE.name}
         </p>
 
-        <h1 className="mt-5 text-[2.75rem] leading-[1.05] font-extrabold tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl">
+        <h1 className="headline mt-5 text-[2.75rem] text-ink sm:text-6xl lg:text-7xl">
           Your edge in{" "}
           <span className="text-shimmer">
             sports betting

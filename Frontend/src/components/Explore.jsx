@@ -28,8 +28,8 @@ const Explore = () => (
   <Section id="features">
     <SectionHeading
       eyebrow="Features"
-      title="Everything you need to bet with an edge"
-      lead="Smart plays, honest tracking, and a room full of bettors doing the work with you."
+      title="Bet with"
+      outline="an edge"
     />
 
     <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

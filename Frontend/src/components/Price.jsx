@@ -9,8 +9,9 @@ const Price = () => (
   <Section id="pricing">
     <SectionHeading
       eyebrow="Pricing"
-      title="Simple pricing for every bettor"
-      lead="Start free today and unlock more as Runaans Locks grows. No card, no trial timer, no catch."
+      title="Start free."
+      outline="Stay free."
+      lead="No card and no trial timer. Paid plans are coming later."
     />
 
     <div className="mt-14 grid gap-5 lg:grid-cols-3 lg:items-start">
@@ -92,7 +93,7 @@ const Price = () => (
     </div>
 
     <p className="mt-8 text-center text-sm text-ink-subtle">
-      Questions before you join? {SITE.responsePromise}{" "}
+      Questions before you join?{" "}
       <a href="#contact" className="text-brand-300 underline underline-offset-4 hover:text-brand-200">
         Get in touch
       </a>

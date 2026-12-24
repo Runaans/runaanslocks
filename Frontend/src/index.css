@@ -42,8 +42,9 @@
 
   /* Text */
   --color-ink: #f6f4fb;
-  --color-ink-muted: #b6b0c6;
-  --color-ink-subtle: #8b849c;
+  /* Tinted with the brand rather than grey, so small text looks lit */
+  --color-ink-muted: #cbc3e6;
+  --color-ink-subtle: #a99dd3;
 
   --color-line: rgba(255, 255, 255, 0.08);
   --color-line-strong: rgba(255, 255, 255, 0.14);
@@ -242,6 +243,33 @@ body[data-scroll-locked="true"] {
     color: var(--color-brand-300);
   }
 
+  /* The small caption over a number */
+  .label {
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-brand-300);
+  }
+
+  /* Section headlines: a solid half and an outlined half */
+  .headline {
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    word-spacing: 0.08em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  /* The stroke is painted under a dark fill, which hides the overlapping
+     shapes inside each letter that a plain outline would show */
+  .headline-outline {
+    color: var(--color-surface-1);
+    -webkit-text-stroke: 3px var(--color-brand-400);
+    paint-order: stroke fill;
+  }
+
   .prose-page {
     color: var(--color-ink-muted);
     line-height: 1.75;
@@ -336,6 +364,20 @@ body[data-scroll-locked="true"] {
   }
 
   /* Live motion ------------------------------------------------------------ */
+  /* The wins ribbon crosses the page at a slight angle, wider than the screen
+     so its corners stay out of sight */
+  .ribbon {
+    margin-inline: -1rem;
+    transform: rotate(-1.2deg);
+    background-image: linear-gradient(
+      90deg,
+      var(--color-brand-700),
+      var(--color-brand-600) 35%,
+      var(--color-brand-700) 65%,
+      var(--color-brand-800)
+    );
+    box-shadow: 0 18px 50px -18px rgba(122, 63, 242, 0.9);
+  }
   .ticker {
     mask-image: linear-gradient(to right, transparent, #000 2rem calc(100% - 2rem), transparent);
   }

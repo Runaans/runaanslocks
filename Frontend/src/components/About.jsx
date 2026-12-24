@@ -6,15 +6,15 @@ import SectionHeading from "./ui/SectionHeading";
 const VALUES = [
   {
     title: "Data-driven picks",
-    body: "Our approach is built around analysis, trends, and finding value instead of chasing random plays.",
+    body: "Matchups, trends, and stats behind every play.",
   },
   {
     title: "Transparent tracking",
-    body: "Losses get posted next to the wins. Credibility only exists if the whole record is public.",
+    body: "Losses get posted next to the wins, so the whole record is public.",
   },
   {
     title: "Community first",
-    body: "More than just picks. A place where members connect, learn, and get better together.",
+    body: "Members talk through plays, share slips, and learn from each other.",
   },
 ];
 
@@ -33,15 +33,10 @@ const About = () => (
     <Container>
       <SectionHeading
         eyebrow="About us"
-        title="Built for smarter betting, backed by community and transparency"
-        lead="Runaans Locks started as a shared passion for sports betting and grew into a community focused on sharp picks, honest tracking, and helping members make smarter plays."
+        title="Built for"
+        outline="smarter betting"
+        lead="Runaans Locks started as a shared passion for sports betting and grew into a community built on sharp picks and honest tracking."
       />
-
-      <p className="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-pretty text-ink-subtle sm:text-lg">
-        We believe winning long term comes from discipline, consistency, and
-        trust, not hype. So we focus on value, transparency, and building a
-        space where bettors can learn and grow together.
-      </p>
 
       <div className="mt-14 grid gap-5 md:grid-cols-3">
         {VALUES.map((value) => (

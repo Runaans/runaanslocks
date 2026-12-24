@@ -1,6 +1,6 @@
 import CountUp from "react-countup";
 import { motion } from "framer-motion";
-import { TrendingUp } from "lucide-react";
+import { CircleCheck, TrendingUp } from "lucide-react";
 import { STATS } from "../lib/content";
 import {
   PERIODS,
@@ -64,7 +64,7 @@ const CombinedCard = () => (
           key={p.id}
           className="flex items-baseline justify-between gap-4 rounded-xl bg-white/[0.03] px-4 py-3 ring-1 ring-line sm:block sm:py-4"
         >
-          <dt className="text-xs font-semibold text-ink-subtle uppercase">{p.label}</dt>
+          <dt className="label">{p.label}</dt>
           <dd
             className={`font-display text-lg font-bold whitespace-nowrap tabular-nums sm:mt-1.5 sm:text-xl ${unitsTone(combined.periods[p.id])}`}
           >
@@ -104,7 +104,7 @@ const CapperCard = ({ capper }) => {
         </p>
       </div>
 
-      <p className="mt-7 text-xs font-semibold text-ink-subtle uppercase">All-time</p>
+      <p className="label mt-7">All-time</p>
       <p
         className={`mt-1.5 font-display text-[2.5rem] leading-none font-extrabold tracking-tight tabular-nums sm:text-5xl ${unitsTone(capper.allTime)}`}
       >
@@ -141,47 +141,66 @@ const CapperCard = ({ capper }) => {
 
 /* Recent wins ------------------------------------------------------------- */
 
+/** One win, drawn like the slip it came from. */
+const SlipCard = ({ win }) => {
+  const capper = capperById[win.capper];
+
+  return (
+    <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-win/60 bg-gradient-to-b from-win/[0.13] to-surface-2 p-5">
+      <span className="absolute -top-px right-4 rounded-b-lg bg-win px-3 pt-1 pb-1.5 font-display text-[0.6875rem] font-extrabold tracking-[0.08em] text-surface-0">
+        WON
+      </span>
+
+      <p className="flex items-center gap-2 text-sm font-bold text-win">
+        <SportIcon sport={win.sport} />
+        {win.odds}
+      </p>
+
+      <ul className="mt-4 flex flex-1 flex-col gap-2">
+        {win.pick.split(" + ").map((line) => (
+          <li key={line} className="flex gap-2.5 leading-snug font-bold text-pretty text-ink">
+            <CircleCheck size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-win" />
+            {line}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-5 flex items-end justify-between gap-3 border-t border-win/20 pt-4">
+        <p className="text-xs text-ink-muted">
+          <span className="flex items-center gap-1.5 font-bold text-ink">
+            <span aria-hidden="true" className={`h-2 w-2 rounded-full ${accentOf(capper).dot}`} />
+            {capper.name}
+          </span>
+          <span className="mt-0.5 block">{shortDay(win.date)}</span>
+        </p>
+        <p className="font-display text-2xl leading-none font-extrabold tracking-tight text-win tabular-nums">
+          {formatUnits(win.units)}
+        </p>
+      </div>
+    </article>
+  );
+};
+
 const RecentWins = ({ wins }) => (
-  <div className="card h-full min-w-0 p-5 sm:p-7">
-    <Label>
-      <LiveDot />
-      Recent wins
-    </Label>
+  <div>
+    <h3 className="headline text-2xl text-ink sm:text-3xl">
+      Fresh off <span className="headline-outline">the slip</span>
+    </h3>
 
-    <ul className="mt-4 grid gap-x-10 lg:grid-cols-2">
-      {wins.map((w, i) => {
-        const capper = capperById[w.capper];
-
-        return (
-          <motion.li
-            key={`${i}-${w.pick}`}
-            variants={fadeUp(i * 0.08)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="flex items-center gap-3 border-t border-line py-3.5"
-          >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-200 ring-1 ring-brand-400/25">
-              <SportIcon sport={w.sport} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm leading-snug font-semibold text-ink sm:text-base">
-                {w.pick}
-                {w.odds && <span className="ml-2 font-medium text-ink-subtle">{w.odds}</span>}
-              </span>
-              <span className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-subtle">
-                <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${accentOf(capper).dot}`} />
-                {capper.name}
-                <span aria-hidden="true">·</span>
-                {shortDay(w.date)}
-              </span>
-            </span>
-            <span className="shrink-0 text-right font-display font-bold text-win tabular-nums">
-              {formatUnits(w.units)}
-            </span>
-          </motion.li>
-        );
-      })}
+    {/* A swipeable row on phones, a grid from there up */}
+    <ul className="-mx-5 mt-5 flex snap-x scroll-px-5 [scrollbar-width:none] gap-3 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      {wins.map((w, i) => (
+        <motion.li
+          key={`${i}-${w.pick}`}
+          variants={fadeUp((i % 4) * 0.08)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="w-[17rem] shrink-0 snap-start sm:w-auto"
+        >
+          <SlipCard win={w} />
+        </motion.li>
+      ))}
     </ul>
   </div>
 );
@@ -234,17 +253,17 @@ const Results = () => {
 
       <Container className="py-20 sm:py-24">
         <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-xl">
+          <div className="max-w-3xl">
             <p className="eyebrow">Track record</p>
             <h2
               id="results-title"
-              className="mt-4 text-3xl font-extrabold tracking-tight text-balance text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
+              className="headline mt-4 text-4xl text-ink sm:text-5xl lg:text-6xl"
             >
-              Two cappers. Every unit counted.
+              Two cappers.
+              <span className="headline-outline block">Every unit counted.</span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-pretty text-ink-muted sm:text-lg">
-              Winning days and losing days both go on the board. These numbers
-              come straight from our pick log and daily recaps.
+              Winning days and losing days both go on the board.
             </p>
           </div>
 
@@ -273,7 +292,7 @@ const Results = () => {
           ))}
 
           {wins.length > 0 && (
-            <Reveal className="min-w-0 lg:col-span-12">
+            <Reveal className="mt-8 min-w-0 lg:col-span-12">
               <RecentWins wins={wins} />
             </Reveal>
           )}

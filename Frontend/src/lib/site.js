@@ -16,8 +16,8 @@ export const SITE = {
   description:
     "Runaans Locks is a free sports betting community with daily data-driven picks, transparent unit tracking, and 150+ members across the NFL, NBA, MLB and NHL.",
   joinUrl: "https://whop.com/runaans-locks/",
-  // How fast members can expect an answer. Surfaced in the contact section,
-  // the FAQ, and the thank-you page.
+  // How fast members can expect an answer. Surfaced in the contact section
+  // and on the thank-you page.
   responsePromise: "We reply to every message within 24 hours.",
   responsePromiseShort: "Replies within 24 hours",
   // Region used for structured data. Update if the operator is based elsewhere.

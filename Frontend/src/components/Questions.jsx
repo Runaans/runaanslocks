@@ -12,8 +12,8 @@ const Faq = () => {
     <Section id="faq" className="bg-surface-1" containerSize="narrow">
       <SectionHeading
         eyebrow="FAQ"
-        title="Frequently asked questions"
-        lead="Everything worth knowing about Runaans Locks before you join."
+        title="Quick"
+        outline="answers"
       />
 
       <div className="mt-12 flex flex-col gap-3">
