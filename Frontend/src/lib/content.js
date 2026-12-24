@@ -56,7 +56,7 @@ export const FEATURES = [
   {
     id: "transparency",
     title: "Full transparency",
-    desc: "Wins and losses are both posted. Units, win rate, and history stay public so you can judge us on results.",
+    desc: "Wins and losses are both posted. Units and history stay public so you can judge us on results.",
     icon: "eye",
     tone: "sky",
   },
