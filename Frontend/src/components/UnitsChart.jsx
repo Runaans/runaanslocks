@@ -5,7 +5,7 @@ import { accentOf } from "../lib/accents";
 
 const DAY = 86_400_000;
 
-/** A gap longer than this between recaps is drawn dashed instead of solid. */
+/** After this long with no bets the line stops, and picks up at the next one. */
 const GAP_DAYS = 21;
 
 const toTime = (iso) => {
@@ -48,18 +48,32 @@ const niceTicks = (min, max, count = 4) => {
   return ticks;
 };
 
-/** Splits a series into solid runs, breaking wherever recaps stopped for a while. */
+/** Splits a series into runs, breaking wherever betting stopped for a while. */
 const segment = (pts) => {
   const runs = [[pts[0]]];
-  const gaps = [];
   for (let i = 1; i < pts.length; i++) {
-    if (pts[i].t - pts[i - 1].t > GAP_DAYS * DAY) {
-      gaps.push([pts[i - 1], pts[i]]);
-      runs.push([]);
-    }
+    if (pts[i].t - pts[i - 1].t > GAP_DAYS * DAY) runs.push([]);
     runs.at(-1).push(pts[i]);
   }
-  return { runs, gaps };
+  return runs;
+};
+
+/**
+ * Time with the breaks nobody bet in cut down to a few days, so the chart has
+ * no empty stretch. Takes every day with a result, in order.
+ */
+const CUT_TO = 4 * DAY;
+const skipBreaks = (times) => {
+  const cuts = [];
+  for (let i = 1; i < times.length; i++) {
+    const length = times[i] - times[i - 1];
+    if (length > GAP_DAYS * DAY) cuts.push({ from: times[i - 1], to: times[i], extra: length - CUT_TO });
+  }
+  return {
+    cuts,
+    squeeze: (t) =>
+      cuts.reduce((at, c) => at - c.extra * Math.min(Math.max((t - c.from) / (c.to - c.from), 0), 1), t),
+  };
 };
 
 const SERIES = cappers
@@ -145,7 +159,10 @@ const UnitsChart = () => {
     const yMax = hi + pad;
     const ticks = niceTicks(yMin, yMax).filter((v) => v >= yMin && v <= yMax);
 
-    const x = (t) => M.left + ((t - tMin) / (LAST_T - tMin || 1)) * innerW;
+    const times = [...new Set(all.map((p) => p.t))].sort((a, b) => a - b);
+    const { cuts, squeeze } = skipBreaks(times);
+    const first = squeeze(tMin);
+    const x = (t) => M.left + ((squeeze(t) - first) / (squeeze(LAST_T) - first || 1)) * innerW;
     const y = (v) => M.top + (1 - (v - yMin) / (yMax - yMin || 1)) * innerH;
 
     // Month ticks, thinned so labels never collide
@@ -154,7 +171,8 @@ const UnitsChart = () => {
     d.setDate(1);
     d.setMonth(d.getMonth() + 1);
     while (d.getTime() <= LAST_T) {
-      months.push(d.getTime());
+      const t = d.getTime();
+      if (!cuts.some((c) => t > c.from && t < c.to)) months.push(t);
       d.setMonth(d.getMonth() + 1);
     }
     const every = Math.max(1, Math.ceil(months.length / Math.max(2, Math.floor(innerW / 78))));
@@ -169,21 +187,19 @@ const UnitsChart = () => {
     }
     const endY = Object.fromEntries(ends.map((e) => [e.id, e.y]));
 
-    const times = [...new Set(all.map((p) => p.t))].sort((a, b) => a - b);
-
-    return { series, ticks, xTicks, x, y, tMin, endY, times };
+    return { series, ticks, xTicks, x, y, endY, times };
     // M, innerW and innerH all follow from width
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rangeId, width]);
 
-  const { series, ticks, xTicks, x, y, tMin, endY, times } = chart;
+  const { series, ticks, xTicks, x, y, endY, times } = chart;
 
   const onMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const t = tMin + ((e.clientX - rect.left - M.left) / innerW) * (LAST_T - tMin);
+    const at = e.clientX - rect.left;
     // Snap to the nearest day with a result
     let best = times[0];
-    for (const tt of times) if (Math.abs(tt - t) < Math.abs(best - t)) best = tt;
+    for (const t of times) if (Math.abs(x(t) - at) < Math.abs(x(best) - at)) best = t;
     setHoverT(best);
   };
 
@@ -318,7 +334,7 @@ const UnitsChart = () => {
 
           {/* Series */}
           {series.map((s) => {
-            const { runs, gaps } = segment(s.pts);
+            const runs = segment(s.pts);
             const line = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
             // The y axis always includes zero, so areas fill down to it
             const base = y(0).toFixed(1);
@@ -335,18 +351,6 @@ const UnitsChart = () => {
                     />
                   ) : null,
                 )}
-                {gaps.map(([a, b], i) => (
-                  <path
-                    key={`g${i}`}
-                    d={line([a, b])}
-                    fill="none"
-                    stroke={s.color}
-                    strokeWidth="1.5"
-                    strokeDasharray="3 5"
-                    opacity="0.55"
-                    className="chart-area"
-                  />
-                ))}
                 {runs.map((run, i) => (
                   <path
                     key={`l${i}`}
@@ -442,11 +446,6 @@ const UnitsChart = () => {
           </div>
         )}
       </div>
-
-      <p className="mt-3 text-xs text-ink-subtle">
-        Each point is a day with results. Some of Gamba's early points cover a
-        week. Dashed stretches are breaks with nothing logged.
-      </p>
 
       <table className="sr-only">
         <caption>All-time units at the end of each month</caption>

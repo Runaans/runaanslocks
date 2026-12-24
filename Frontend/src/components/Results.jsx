@@ -279,11 +279,6 @@ const Results = () => {
           )}
         </div>
 
-        <p className="mt-4 text-xs text-ink-subtle">
-          Units are net of losses. Past results do not guarantee future wins.
-          Please bet responsibly.
-        </p>
-
         <div className="mt-14 border-t border-line pt-12">
           <CommunityStats />
         </div>
