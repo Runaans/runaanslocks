@@ -11,7 +11,6 @@ import {
   formatDate,
   formatUnits,
   recentWins,
-  shareOf,
   unitsTone,
 } from "../lib/record";
 import { accentOf } from "../lib/accents";
@@ -27,14 +26,6 @@ import UnitsChart from "./UnitsChart";
 
 const shortDay = (iso) => formatDate(iso, { month: "short", day: "numeric" });
 
-/** Bars slide out from the left the first time they are seen. */
-const growX = {
-  initial: { scaleX: 0 },
-  whileInView: { scaleX: 1 },
-  viewport: { once: true },
-  transition: { duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] },
-};
-
 const Label = ({ children }) => (
   <h3 className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-brand-200 uppercase">
     {children}
@@ -42,37 +33,6 @@ const Label = ({ children }) => (
 );
 
 /* Combined ---------------------------------------------------------------- */
-
-/** How the combined all-time units split between the cappers. */
-const SplitBar = () => {
-  if (cappers.some((c) => shareOf(c) === null)) return null;
-
-  return (
-    <div className="mt-auto pt-8">
-      <motion.div aria-hidden="true" className="flex h-3 origin-left gap-1" {...growX}>
-        {cappers.map((c) => (
-          <div
-            key={c.id}
-            className={`h-full rounded-full ${accentOf(c).bar}`}
-            style={{ width: `${shareOf(c)}%` }}
-          />
-        ))}
-      </motion.div>
-
-      <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
-        {cappers.map((c) => (
-          <li key={c.id} className="flex items-center gap-2.5 text-sm">
-            <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${accentOf(c).dot}`} />
-            <span className="font-semibold text-ink">{c.name}</span>
-            <span className="text-ink-subtle tabular-nums">
-              {formatUnits(c.allTime)}, {shareOf(c).toFixed(0)}% of the total
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-};
 
 const CombinedCard = () => (
   <article className="card relative isolate flex h-full flex-col overflow-hidden border-brand-500/30 p-6 shadow-glow sm:p-8">
@@ -98,7 +58,7 @@ const CombinedCard = () => (
       {cappers.map((c) => c.name).join(" and ")} together, net of losses
     </p>
 
-    <dl className="mt-8 grid gap-2.5 sm:grid-cols-3 sm:gap-3">
+    <dl className="mt-auto grid gap-2.5 pt-8 sm:grid-cols-3 sm:gap-3">
       {PERIODS.map((p) => (
         <div
           key={p.id}
@@ -113,8 +73,6 @@ const CombinedCard = () => (
         </div>
       ))}
     </dl>
-
-    <SplitBar />
   </article>
 );
 

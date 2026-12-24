@@ -74,13 +74,6 @@ export const combined = {
   periods: Object.fromEntries(PERIODS.map((p) => [p.id, sum(cappers.map((c) => c.periods[p.id]))])),
 };
 
-/**
- * Each capper's slice of the combined all-time units, as a percentage. Only
- * meaningful while everyone is in profit, so it is null otherwise.
- */
-export const shareOf = (capper) =>
-  cappers.every((c) => c.allTime > 0) ? (capper.allTime / combined.allTime) * 100 : null;
-
 /** The last two weeks, oldest first. total is null on a day nobody had a result. */
 export const dailyResults = lastDays(14).map((day) => {
   const results = cappers
