@@ -4,8 +4,8 @@
  * the FAQ copy in the schema from drifting apart.
  */
 
-import avatarHayden from "../assets/maks.jpg";
-import avatarRaj from "../assets/raj.png";
+import avatarHayden from "../assets/hayden.webp";
+import avatarRaj from "../assets/raj.webp";
 import avatarAk15 from "../assets/ak15.avif";
 import avatarTerry from "../assets/terry.avif";
 import avatarHavon from "../assets/havon1.avif";

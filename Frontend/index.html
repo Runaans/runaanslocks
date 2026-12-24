@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#09070f" />
 
     <link rel="icon" type="image/x-icon" href="/rl_transparent.ico" />
-    <link rel="apple-touch-icon" href="/og-image.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://runaanslocks.com/" />
 
     <!-- Defaults. Overridden per route by src/components/Seo.jsx -->
@@ -25,10 +25,10 @@
       content="Free daily sports betting picks backed by data, transparent unit tracking, and a 150+ member Discord covering the NFL, NBA, MLB and NHL."
     />
     <meta property="og:url" content="https://runaanslocks.com/" />
-    <meta property="og:image" content="https://runaanslocks.com/og-image.png" />
+    <meta property="og:image" content="https://runaanslocks.com/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Runaans Locks logo over neon NFL, NBA, MLB and NHL league marks" />
+    <meta property="og:image:alt" content="Runaans Locks logo over a football field at night" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@RunaansLocks" />
@@ -37,22 +37,17 @@
       name="twitter:description"
       content="Free daily sports betting picks backed by data, transparent unit tracking, and a 150+ member Discord."
     />
-    <meta name="twitter:image" content="https://runaanslocks.com/og-image.png" />
-    <meta name="twitter:image:alt" content="Runaans Locks logo over neon NFL, NBA, MLB and NHL league marks" />
+    <meta name="twitter:image" content="https://runaanslocks.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Runaans Locks logo over a football field at night" />
 
     <!-- Whop Pixel, exactly as Whop provides it. The CSP in vercel.json allows
          this inline script by its sha256 hash, so any edit to it (even
          whitespace) needs a new hash there or the pixel will be blocked. -->
     <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_buQbPoEys0q9E3");whop.track("page");</script>
 
-    <!-- Fonts. Loaded here rather than via CSS @import so the request starts
-         alongside the stylesheet instead of after it. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
-    />
+    <!-- The hero photo is the first thing seen, so it starts loading before the app does -->
+    <link rel="preload" as="image" type="image/avif" href="/src/assets/stadium.avif" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" href="/src/assets/stadium-phone.avif" media="(max-width: 767px)" fetchpriority="high" />
 
     <!-- Sitewide structured data. Page-scoped schema (breadcrumbs, FAQ) is
          injected per route by src/components/Seo.jsx -->
@@ -68,11 +63,11 @@
             "url": "https://runaanslocks.com/",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://runaanslocks.com/og-image.png",
+              "url": "https://runaanslocks.com/og-image.jpg",
               "width": 1200,
               "height": 630
             },
-            "image": "https://runaanslocks.com/og-image.png",
+            "image": "https://runaanslocks.com/og-image.jpg",
             "description": "Runaans Locks is a sports betting community offering free daily data-driven picks, transparent unit tracking, and an active Discord for bettors following the NFL, NBA, MLB and NHL.",
             "slogan": "Your edge in sports betting",
             "areaServed": [

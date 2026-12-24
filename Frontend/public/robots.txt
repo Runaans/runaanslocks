@@ -2,9 +2,6 @@
 User-agent: *
 Allow: /
 
-# Confirmation page. No search value, and indexing it creates duplicate intent
-Disallow: /thank-you
-
 # Housekeeping
 Disallow: /*.json$
 

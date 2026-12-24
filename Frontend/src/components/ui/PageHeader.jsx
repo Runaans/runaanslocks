@@ -2,7 +2,7 @@ import Breadcrumbs from "../Breadcrumbs";
 import Container from "./Container";
 
 /** Shared masthead for every non-landing route: breadcrumbs, title, lead. */
-const PageHeader = ({ eyebrow, title, lead, trail, size = "default", children }) => (
+const PageHeader = ({ eyebrow, title, outline, lead, trail, size = "default", children }) => (
   <header className="relative isolate overflow-hidden border-b border-line pt-12 pb-14 sm:pt-16 sm:pb-16">
     <div
       aria-hidden="true"
@@ -14,8 +14,9 @@ const PageHeader = ({ eyebrow, title, lead, trail, size = "default", children })
 
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
 
-      <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-balance text-ink sm:text-4xl lg:text-5xl">
+      <h1 className="headline mt-4 max-w-3xl text-4xl text-ink sm:text-5xl lg:text-6xl">
         {title}
+        {outline && <span className="headline-outline block">{outline}</span>}
       </h1>
 
       {lead && (

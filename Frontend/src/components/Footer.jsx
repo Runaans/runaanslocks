@@ -1,9 +1,10 @@
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import { FaInstagram, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { ArrowUpRight } from "lucide-react";
-import logo from "../assets/rl_transparent.png";
-import { SITE } from "../lib/site";
+import logo from "../assets/logo.webp";
+import { HELPLINES, SITE } from "../lib/site";
 import Container from "./ui/Container";
 
 const SOCIAL_ICONS = {
@@ -49,9 +50,9 @@ const Footer = () => (
             <img
               src={logo}
               alt={`${SITE.name} logo`}
-              width="120"
-              height="80"
-              className="h-10 w-auto"
+              width="260"
+              height="144"
+              className="h-12 w-auto"
             />
           </Link>
 
@@ -107,7 +108,7 @@ const Footer = () => (
       {/* Join strip */}
       <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-brand-500/25 bg-brand-500/[0.07] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-semibold text-ink">Ready to tail your first pick?</p>
+          <p className="card-title">Ready to tail your first pick?</p>
           <p className="mt-1 text-sm text-ink-muted">
             Joining takes under a minute.
           </p>
@@ -130,15 +131,21 @@ const Footer = () => (
           Must be of legal betting age in your jurisdiction. Sports betting
           involves financial risk. Nothing on this site is financial advice, and
           past results never guarantee future ones. Only wager what you can
-          afford to lose. If gambling stops being fun, help is available at{" "}
-          <a
-            href="https://www.begambleaware.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-ink-muted underline underline-offset-2 hover:text-brand-300"
-          >
-            BeGambleAware
-          </a>
+          afford to lose. If gambling stops being fun, free help is open 24/7:{" "}
+          {HELPLINES.map((line, i) => (
+            <Fragment key={line.href}>
+              {i > 0 && " or "}
+              <a
+                href={line.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-brand-300"
+              >
+                {line.name}
+              </a>{" "}
+              at {line.phone} ({line.where})
+            </Fragment>
+          ))}
           .
         </p>
 

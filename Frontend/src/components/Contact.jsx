@@ -67,7 +67,7 @@ const Contact = () => (
             </span>
 
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-ink">{label}</span>
+              <span className="card-title block">{label}</span>
               <span className="block truncate text-sm text-ink-muted">{detail}</span>
             </span>
 
@@ -87,7 +87,7 @@ const Contact = () => (
               <Mail size={19} aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-ink">Email</span>
+              <span className="card-title block">Email</span>
               <span className="block truncate text-sm text-ink-muted">{SITE.email}</span>
             </span>
           </a>

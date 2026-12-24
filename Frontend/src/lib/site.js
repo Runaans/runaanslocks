@@ -32,6 +32,12 @@ export const SITE = {
   },
 };
 
+/** Free gambling support for the two countries members are in. */
+export const HELPLINES = [
+  { name: "ConnexOntario", phone: "1-866-531-2600", where: "Ontario", href: "https://connexontario.ca/" },
+  { name: "National Problem Gambling Helpline", phone: "1-800-697-3738", where: "US", href: "https://www.ncpgambling.org/" },
+];
+
 export const SOCIAL_LINKS = [
   { key: "instagram", label: "Instagram", href: SITE.socials.instagram },
   { key: "tiktok", label: "TikTok", href: SITE.socials.tiktok },

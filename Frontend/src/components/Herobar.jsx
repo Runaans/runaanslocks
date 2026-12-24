@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight, CheckCircle2 } from "lucide-react";
-import background from "../assets/background.png";
+import stadium from "../assets/stadium.avif";
+import stadiumPhone from "../assets/stadium-phone.avif";
 import { SITE } from "../lib/site";
 import Container from "./ui/Container";
 import HeroScorecard from "./HeroScorecard";
@@ -9,33 +10,30 @@ const TRUST_POINTS = ["Free forever", "No card required", "Picks every day"];
 
 const Herobar = () => (
   <section className="relative isolate flex min-h-[min(100svh,46rem)] items-center overflow-hidden">
-    {/* Background image + scrims. Decorative, so it is hidden from assistive tech
-        and described in the alt text of the surrounding content instead. */}
-    <img
-      src={background}
-      alt="Neon purple NFL, NBA, MLB and NHL league logos above a glowing grid"
-      width="1536"
-      height="1024"
-      fetchPriority="high"
-      className="absolute inset-0 -z-10 h-full w-full scale-105 object-cover blur-[3px]"
-    />
-    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-surface-0/72" />
+    {/* A night game, rendered for this site. Decorative, so it has no alt text */}
+    <picture>
+      <source media="(max-width: 767px)" srcSet={stadiumPhone} />
+      <img
+        src={stadium}
+        alt=""
+        width="2400"
+        height="1400"
+        fetchPriority="high"
+        className="hero-drift absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+    </picture>
+    {/* Shade behind the words only, so the lights stay bright, then a fade into the page */}
     <div
       aria-hidden="true"
-      className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_45%,rgba(139,92,255,0.28),transparent_58%)]"
-    />
-    <div aria-hidden="true" className="grid-overlay grid-drift absolute inset-0 -z-10 opacity-60" />
-    <div
-      aria-hidden="true"
-      className="aurora absolute top-[8%] left-[4%] -z-10 h-96 w-96 rounded-full bg-brand-500/30 blur-[90px]"
+      className="absolute inset-0 -z-10 bg-gradient-to-b from-surface-0/10 via-surface-0/80 via-45% to-surface-0/30 lg:hidden"
     />
     <div
       aria-hidden="true"
-      className="aurora aurora-late absolute right-[2%] bottom-[4%] -z-10 h-80 w-80 rounded-full bg-fuchsia-500/20 blur-[90px]"
+      className="absolute inset-0 -z-10 hidden bg-[radial-gradient(ellipse_60%_52%_at_24%_54%,rgba(9,7,15,0.88),rgba(9,7,15,0.62)_50%,transparent)] lg:block"
     />
     <div
       aria-hidden="true"
-      className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-b from-transparent to-surface-0"
+      className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-surface-0"
     />
 
     <Container size="wide" className="grid items-center gap-14 py-24 sm:py-28 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">

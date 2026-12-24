@@ -32,7 +32,7 @@ const Price = () => (
           )}
 
           <div className="flex items-center gap-3">
-            <h3 className="text-xl font-bold text-ink">{plan.title}</h3>
+            <h3 className="card-title text-xl">{plan.title}</h3>
             {plan.comingSoon && (
               <span className="rounded-full border border-brand-500/25 bg-brand-500/10 px-2.5 py-0.5 text-xs font-medium text-brand-300">
                 Coming soon

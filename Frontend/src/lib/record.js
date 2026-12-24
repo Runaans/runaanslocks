@@ -42,8 +42,8 @@ const dailyChange = (history) =>
 const WEEK = lastDays(7);
 
 export const PERIODS = [
-  { id: "week", label: "Last 7 days" },
   { id: "month", label: formatDate(UPDATED, { month: "long" }) },
+  { id: "week", label: "Last 7 days" },
   { id: "year", label: `${UPDATED.slice(0, 4)} so far` },
 ];
 

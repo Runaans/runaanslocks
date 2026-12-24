@@ -51,7 +51,7 @@ const Explore = () => (
               <Icon size={20} aria-hidden="true" />
             </div>
 
-            <h3 className="mt-5 text-base font-bold text-ink">{item.title}</h3>
+            <h3 className="card-title mt-5">{item.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.desc}</p>
           </motion.article>
         );

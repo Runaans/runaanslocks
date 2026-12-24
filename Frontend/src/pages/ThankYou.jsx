@@ -72,7 +72,8 @@ const ThankYou = () => {
           You&apos;re in
         </>
       }
-      title="Welcome to Runaans Locks"
+      title="Welcome to"
+      outline="Runaans Locks"
       lead="Thanks for joining. Here's how to get set up in the next five minutes so you're ready before the first slate."
     />
 
@@ -88,7 +89,7 @@ const ThankYou = () => {
             </span>
 
             <div>
-              <h2 className="text-base font-bold text-ink">{step.title}</h2>
+              <h2 className="card-title">{step.title}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{step.body}</p>
             </div>
           </li>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import logo from "../assets/rl_transparent.png";
+import logo from "../assets/logo.webp";
 import { NAV_LINKS, SECTIONS, SITE } from "../lib/site";
 import { useScrolled } from "../hooks/useScrolled";
 import { useActiveSection } from "../hooks/useActiveSection";
@@ -64,9 +64,9 @@ const Navbar = () => {
           <img
             src={logo}
             alt={`${SITE.name} logo`}
-            width="120"
-            height="80"
-            className="h-9 w-auto sm:h-10"
+            width="260"
+            height="144"
+            className="h-10 w-auto sm:h-11"
           />
         </Link>
 
@@ -81,7 +81,7 @@ const Navbar = () => {
                   className={`relative rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
                     isActive(link.href)
                       ? "text-ink"
-                      : "text-ink-muted hover:text-ink"
+                      : "text-ink-muted hover:text-brand-300"
                   }`}
                 >
                   {link.label}
@@ -124,6 +124,8 @@ const Navbar = () => {
       {/* Mobile drawer */}
       <div
         id="mobile-nav"
+        // Closed, its links must not catch the Tab key
+        inert={!menuOpen}
         className={`overflow-hidden border-line bg-surface-0/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
           menuOpen ? "max-h-[80vh] border-t opacity-100" : "max-h-0 opacity-0"
         }`}
@@ -140,7 +142,7 @@ const Navbar = () => {
                     className={`flex items-center justify-between rounded-xl px-3 py-3.5 text-base font-semibold transition-colors ${
                       isActive(link.href)
                         ? "bg-white/5 text-ink"
-                        : "text-ink-muted hover:bg-white/5 hover:text-ink"
+                        : "text-ink-muted hover:bg-white/5 hover:text-brand-300"
                     }`}
                   >
                     {link.label}

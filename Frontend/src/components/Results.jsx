@@ -249,7 +249,6 @@ const Results = () => {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(139,92,255,0.16),transparent_60%)]"
       />
-      <div aria-hidden="true" className="grid-overlay grid-drift absolute inset-0 -z-10 opacity-25" />
 
       <Container className="py-20 sm:py-24">
         <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">

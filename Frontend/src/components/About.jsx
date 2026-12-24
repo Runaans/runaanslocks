@@ -24,7 +24,6 @@ const About = () => (
       aria-hidden="true"
       className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(139,92,255,0.16),transparent_55%)]"
     />
-    <div aria-hidden="true" className="grid-overlay absolute inset-0 -z-10 opacity-20" />
     <div
       aria-hidden="true"
       className="absolute inset-0 -z-10 bg-gradient-to-b from-surface-0/40 via-transparent to-surface-0"
@@ -41,7 +40,7 @@ const About = () => (
       <div className="mt-14 grid gap-5 md:grid-cols-3">
         {VALUES.map((value) => (
           <div key={value.title} className="card card-interactive p-6">
-            <h3 className="text-base font-bold text-ink">{value.title}</h3>
+            <h3 className="card-title">{value.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">{value.body}</p>
           </div>
         ))}

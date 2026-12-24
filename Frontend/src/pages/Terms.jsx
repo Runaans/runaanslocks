@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import Section from "../components/ui/Section";
 import PageHeader from "../components/ui/PageHeader";
-import { SITE } from "../lib/site";
+import { HELPLINES, SITE } from "../lib/site";
 import { breadcrumbSchema } from "../lib/schema";
 
 const TRAIL = [
@@ -11,7 +11,7 @@ const TRAIL = [
 ];
 
 // Update whenever the terms below change.
-const LAST_UPDATED = "17 August 2026";
+const LAST_UPDATED = "24 December 2026";
 
 const Terms = () => (
   <>
@@ -26,7 +26,8 @@ const Terms = () => (
       trail={TRAIL}
       size="narrow"
       eyebrow="Legal"
-      title="Terms of use"
+      title="Terms"
+      outline="of use"
       lead={`The ground rules for using the ${SITE.name} website and community.`}
     />
 
@@ -73,14 +74,21 @@ const Terms = () => (
 
         <h2>Responsible gambling</h2>
         <p>
-          If betting stops being entertainment, stop. Support is available at{" "}
-          <a href="https://www.begambleaware.org" target="_blank" rel="noopener noreferrer">
-            BeGambleAware
-          </a>{" "}
-          and through the problem-gambling helpline for your region. We support
-          any member who wants to step away, and you can leave the community at
-          any time.
+          If betting stops being entertainment, stop. Free, confidential help is
+          open 24/7. We support any member who wants to step away, and you can
+          leave the community at any time.
         </p>
+        <ul>
+          {HELPLINES.map((line) => (
+            <li key={line.href}>
+              {line.where}:{" "}
+              <a href={line.href} target="_blank" rel="noopener noreferrer">
+                {line.name}
+              </a>
+              , {line.phone}
+            </li>
+          ))}
+        </ul>
 
         <h2>Community conduct</h2>
         <p>

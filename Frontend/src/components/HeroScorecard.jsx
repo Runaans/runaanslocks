@@ -1,19 +1,14 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { PERIODS, UPDATED, cappers, combined, formatDate, formatUnits, unitsTone } from "../lib/record";
+import { UPDATED, cappers, combined, formatDate, formatUnits, unitsTone } from "../lib/record";
 import CapperAvatar from "./ui/CapperAvatar";
 import LiveUnits from "./ui/LiveUnits";
 
-const COLUMNS = [...PERIODS, { id: "allTime", label: "All time" }];
-
-/** Short enough for a table head. The year drops out where the card is narrow. */
-const HEADS = {
-  week: "7 days",
-  month: formatDate(UPDATED, { month: "short" }),
-  year: UPDATED.slice(0, 4),
-  allTime: "All time",
-};
-const cellClass = (id) => (id === "year" ? "hidden xl:table-cell" : "");
+const COLUMNS = [
+  { id: "month", label: formatDate(UPDATED, { month: "long" }) },
+  { id: "week", label: "7 days" },
+  { id: "allTime", label: "All time" },
+];
 
 const unitsFor = (record, id) => (id === "allTime" ? record.allTime : record.periods[id]);
 
@@ -40,8 +35,8 @@ const HeroScorecard = ({ className = "" }) => (
             Capper
           </th>
           {COLUMNS.map((c) => (
-            <th key={c.id} scope="col" className={`py-2 pl-2 font-medium last:pr-6 ${cellClass(c.id)}`}>
-              {HEADS[c.id]}
+            <th key={c.id} scope="col" className="py-2 pl-2 font-medium last:pr-6">
+              {c.label}
             </th>
           ))}
         </tr>
@@ -60,7 +55,7 @@ const HeroScorecard = ({ className = "" }) => (
               const tone = c.id === "allTime" ? `font-bold ${unitsTone(units)}` : units < 0 ? "text-loss" : "text-ink-muted";
 
               return (
-                <td key={c.id} className={`py-3 pl-2 whitespace-nowrap last:pr-6 ${tone} ${cellClass(c.id)}`}>
+                <td key={c.id} className={`py-3 pl-2 whitespace-nowrap last:pr-6 ${tone}`}>
                   {formatUnits(units)}
                 </td>
               );

@@ -27,13 +27,13 @@ const NotFound = () => (
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(139,92,255,0.18),transparent_58%)]"
       />
-      <div aria-hidden="true" className="grid-overlay absolute inset-0 -z-10 opacity-20" />
 
       <Container size="narrow">
         <p className="eyebrow">Error 404</p>
 
-        <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-balance text-ink sm:text-5xl lg:text-6xl">
-          This one didn&apos;t cash
+        <h1 className="headline mt-4 text-4xl text-ink sm:text-5xl lg:text-6xl">
+          This one
+          <span className="headline-outline block">didn&apos;t cash</span>
         </h1>
 
         <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-ink-muted sm:text-lg">
@@ -58,7 +58,7 @@ const NotFound = () => (
         </div>
 
         <nav aria-label="Suggested pages" className="mt-14">
-          <h2 className="text-xs font-bold tracking-[0.14em] text-ink-subtle uppercase">
+          <h2 className="label">
             Popular pages
           </h2>
 
@@ -66,7 +66,7 @@ const NotFound = () => (
             {SUGGESTIONS.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="card card-interactive block p-4">
-                  <span className="block text-sm font-semibold text-ink">{item.label}</span>
+                  <span className="card-title block">{item.label}</span>
                   <span className="mt-0.5 block text-sm text-ink-muted">{item.desc}</span>
                 </Link>
               </li>

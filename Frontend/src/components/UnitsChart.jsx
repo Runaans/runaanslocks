@@ -244,7 +244,7 @@ const UnitsChart = () => {
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 rangeId === r.id
                   ? "bg-brand-500/20 text-ink ring-1 ring-brand-400/30"
-                  : "text-ink-subtle hover:text-ink"
+                  : "text-ink-subtle hover:text-brand-300"
               }`}
             >
               {r.label}
