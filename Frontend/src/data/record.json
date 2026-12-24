@@ -7,26 +7,6 @@
       "allTime": 67.28,
       "month": 1.6,
       "year": 62.09,
-      "sports": [
-        {
-          "id": "football",
-          "plays": 277,
-          "wins": 112,
-          "units": 35.29
-        },
-        {
-          "id": "basketball",
-          "plays": 605,
-          "wins": 249,
-          "units": 22.25
-        },
-        {
-          "id": "soccer",
-          "plays": 340,
-          "wins": 136,
-          "units": 2.64
-        }
-      ],
       "history": {
         "2025-09-11": 0.05,
         "2025-09-14": -0.71,
@@ -490,6 +470,22 @@
   },
   "recentWins": [
     {
+      "date": "2026-12-23",
+      "capper": "gamba",
+      "sport": "basketball",
+      "pick": "Lauri Markkanen, Toumani Camara 4+ Threes",
+      "odds": "+573",
+      "units": 2.87
+    },
+    {
+      "date": "2026-12-22",
+      "capper": "gamba",
+      "sport": "basketball",
+      "pick": "Aday Mara, Collin Murray-Boyles, Zaccharie Risacher 15+ Points",
+      "odds": "+1974",
+      "units": 7.9
+    },
+    {
       "date": "2026-12-21",
       "capper": "runaans",
       "sport": "football",
@@ -504,6 +500,14 @@
       "pick": "Kolek 10+ Points",
       "odds": "-113",
       "units": 1
+    },
+    {
+      "date": "2026-12-20",
+      "capper": "gamba",
+      "sport": "football",
+      "pick": "Chris Olave, Tee Higgins 80+ Rec Yards",
+      "odds": "+397",
+      "units": 1.99
     },
     {
       "date": "2026-12-20",
@@ -538,52 +542,28 @@
       "units": 1
     },
     {
-      "date": "2026-12-20",
-      "capper": "runaans",
-      "sport": "football",
-      "pick": "Olave ATD",
-      "odds": "+200",
-      "units": 0.5
+      "date": "2026-12-19",
+      "capper": "gamba",
+      "sport": "basketball",
+      "pick": "Ja Morant 30+ Points + Quentin Grimes 25+ Points",
+      "odds": "+5000",
+      "units": 25
     },
     {
       "date": "2026-12-19",
-      "capper": "runaans",
+      "capper": "gamba",
       "sport": "football",
-      "pick": "Shakir 5+ Receptions",
-      "odds": "+100",
-      "units": 1
+      "pick": "DJ Moore, Luther Burden III 80+ Rec Yards + Khalil Shakir, Rome Odunze 60+ Rec Yards",
+      "odds": "+3900",
+      "units": 15.6
     },
     {
-      "date": "2026-12-18",
-      "capper": "runaans",
-      "sport": "basketball",
-      "pick": "Anderson/Conwell 3+ Threes",
-      "odds": "+1002",
-      "units": 2.51
-    },
-    {
-      "date": "2026-12-18",
-      "capper": "runaans",
-      "sport": "basketball",
-      "pick": "Wagler Over 12.5 Points",
-      "odds": "+100",
-      "units": 1
-    },
-    {
-      "date": "2026-12-18",
-      "capper": "runaans",
-      "sport": "basketball",
-      "pick": "Anderson 2+ Threes",
-      "odds": "-115",
-      "units": 1
-    },
-    {
-      "date": "2026-12-18",
-      "capper": "runaans",
-      "sport": "basketball",
-      "pick": "Ware Over 13.5 Points",
-      "odds": "-112",
-      "units": 1
+      "date": "2026-12-19",
+      "capper": "gamba",
+      "sport": "football",
+      "pick": "Rome Odunze, Khalil Shakir 100+ Rec Yards",
+      "odds": "+2200",
+      "units": 11
     }
   ]
 }

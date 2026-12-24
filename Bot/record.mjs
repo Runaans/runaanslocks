@@ -120,23 +120,18 @@ export const runaansRecord = (plays) => {
   }
 
   const updated = Object.keys(history).at(-1);
-  const inYear = plays.filter((p) => p.date.startsWith(updated.slice(0, 4)));
 
   return {
     updated,
     plays: plays.length,
     allTime: round2(total),
     month: sum(plays.filter((p) => p.date.startsWith(updated.slice(0, 7)))),
-    year: sum(inYear),
-    sports: SPORTS.map(({ id }) => {
-      const list = inYear.filter((p) => p.sport === id);
-      return { id, plays: list.length, wins: list.filter((p) => p.result === "W").length, units: sum(list) };
-    }).filter((s) => s.plays > 0),
+    year: sum(plays.filter((p) => p.date.startsWith(updated.slice(0, 4)))),
     history,
   };
 };
 
-export const recentWins = (plays, count = 12) =>
+export const recentWins = (plays, count = 6) =>
   plays
     .map((p, i) => ({ ...p, i }))
     .filter((p) => p.result === "W" && p.profit > 0 && isNamedPick(p.pick))
@@ -150,6 +145,10 @@ export const recentWins = (plays, count = 12) =>
       ...(/^[+-]\d+$/.test(odds) ? { odds } : {}),
       units: round2(profit),
     }));
+
+/** Newest first, biggest first within a day. */
+export const newestWins = (wins) =>
+  [...wins].sort((a, b) => b.date.localeCompare(a.date) || b.units - a.units);
 
 /* Gamba: the recaps in the tracker channel --------------------------------- */
 
@@ -286,5 +285,5 @@ export const buildRecord = (runaans, gamba, wins) => {
     month: r.updated.slice(0, 7) === updated.slice(0, 7) ? r.month : 0,
     year: r.updated.slice(0, 4) === updated.slice(0, 4) ? r.year : 0,
   });
-  return { updated, cappers: { runaans: align(runaans), gamba: align(gamba) }, recentWins: wins };
+  return { updated, cappers: { runaans: align(runaans), gamba: align(gamba) }, recentWins: newestWins(wins) };
 };

@@ -1,6 +1,6 @@
 name: Update record
 
-# Reads the picks sheet and the Gamba recaps, and commits the new numbers when
+# Reads the picks sheet, the Gamba recaps and his winning slips, and commits the new numbers when
 # they change. The commit makes Vercel redeploy the site.
 on:
   schedule:
@@ -26,8 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install the picture reader
+        run: npm ci --ignore-scripts --prefix Bot
+
       - name: Test the rules
-        run: node --test Bot/record.test.mjs
+        run: node --test Bot/record.test.mjs Bot/slips.test.mjs
 
       - name: Read the latest results
         id: record

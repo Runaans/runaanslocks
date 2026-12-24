@@ -181,46 +181,7 @@ const CapperCard = ({ capper }) => {
   );
 };
 
-/* By sport and recent wins ------------------------------------------------- */
-
-/** Only a capper whose picks are logged one by one can be split by sport. */
-const SportCard = ({ capper }) => {
-  const biggest = Math.max(...capper.sportUnits.map((s) => Math.abs(s.units)), 1);
-
-  return (
-    <article className="card flex h-full min-w-0 flex-col p-5 sm:p-7">
-      <Label>
-        {capper.name} by sport, {capper.updated.slice(0, 4)}
-      </Label>
-
-      <ul className="mt-6 flex flex-1 flex-col justify-around gap-6">
-        {capper.sportUnits.map((s) => (
-          <li key={s.id}>
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-200 ring-1 ring-brand-400/25">
-                <SportIcon sport={s.id} size={18} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold text-ink capitalize">{s.id}</span>
-                <span className="block text-xs text-ink-subtle">{s.plays} picks graded</span>
-              </span>
-              <span className={`font-display text-xl font-extrabold tabular-nums ${unitsTone(s.units)}`}>
-                <LiveUnits value={s.units} />
-              </span>
-            </div>
-            <div aria-hidden="true" className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-              <motion.div
-                className={`h-full origin-left rounded-full ${s.units >= 0 ? "bg-win" : "bg-loss"}`}
-                style={{ width: `${(Math.abs(s.units) / biggest) * 100}%` }}
-                {...growX}
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </article>
-  );
-};
+/* Recent wins ------------------------------------------------------------- */
 
 const RecentWins = ({ wins }) => (
   <div className="card h-full min-w-0 p-5 sm:p-7">
@@ -229,7 +190,7 @@ const RecentWins = ({ wins }) => (
       Recent wins
     </Label>
 
-    <ul className="mt-3 divide-y divide-line">
+    <ul className="mt-4 grid gap-x-10 lg:grid-cols-2">
       {wins.map((w, i) => {
         const capper = capperById[w.capper];
 
@@ -240,7 +201,7 @@ const RecentWins = ({ wins }) => (
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="flex items-center gap-3 py-3"
+            className="flex items-center gap-3 border-t border-line py-3.5"
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-200 ring-1 ring-brand-400/25">
               <SportIcon sport={w.sport} />
@@ -299,8 +260,7 @@ const CommunityStats = () => (
 /* Section ------------------------------------------------------------------ */
 
 const Results = () => {
-  const wins = recentWins.slice(0, 5);
-  const bySport = cappers.find((c) => c.sportUnits.length > 0);
+  const wins = recentWins.slice(0, 8);
 
   return (
     <section
@@ -354,13 +314,8 @@ const Results = () => {
             </Reveal>
           ))}
 
-          {bySport && (
-            <Reveal className="min-w-0 lg:col-span-5">
-              <SportCard capper={bySport} />
-            </Reveal>
-          )}
           {wins.length > 0 && (
-            <Reveal className={`min-w-0 ${bySport ? "lg:col-span-7" : "lg:col-span-12"}`} delay={0.1}>
+            <Reveal className="min-w-0 lg:col-span-12">
               <RecentWins wins={wins} />
             </Reveal>
           )}

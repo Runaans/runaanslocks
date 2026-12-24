@@ -48,7 +48,6 @@ test("sheet: settled plays count, open plays and blank rows do not", () => {
   const r = runaansRecord(plays);
   assert.deepEqual(r.history, { "2026-12-20": 0.5, "2026-12-21": 1.3 });
   assert.equal(r.allTime, 1.3);
-  assert.deepEqual(r.sports.find((s) => s.id === "football"), { id: "football", plays: 1, wins: 1, units: 0.5 });
 });
 
 test("sheet: every kind of broken row is reported by number, never by content", () => {
@@ -106,6 +105,13 @@ test("recent wins: newest first, biggest first, only picks with a real name", ()
     "Olave ATD",
     "Shakir 5+ Receptions",
   ]);
+});
+
+test("recent wins: both cappers together, newest first, then biggest", () => {
+  const r = { updated: "2026-12-21", month: 0, year: 0, allTime: 1 };
+  const win = (capper, date, units) => ({ capper, date, units });
+  const wins = [win("runaans", "2026-12-21", 1), win("runaans", "2026-12-20", 1), win("gamba", "2026-12-22", 7.9), win("gamba", "2026-12-20", 1.99)];
+  assert.deepEqual(buildRecord(r, r, wins).recentWins.map((w) => w.units), [7.9, 1, 1.99, 1]);
 });
 
 test("recap: a late post keeps the day it is about", () => {

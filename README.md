@@ -44,8 +44,8 @@ deploying under a sub-path.
 ## Record updater
 
 `.github/workflows/update-record.yml` runs `Bot/update-record.mjs` every four
-hours. It reads the picks sheet (Runaans) and the `gamba-tracker` channel
-(Gamba), rewrites `Frontend/src/data/record.json`, and commits it when a number
+hours. It reads the picks sheet (Runaans), and the `gamba-tracker` recaps and
+winning slip pictures (Gamba), rewrites `Frontend/src/data/record.json`, and commits it when a number
 changed. That commit redeploys the site. It only reads from the sheet and
 Discord, and it runs on GitHub, so no PC has to be on.
 
@@ -61,7 +61,14 @@ Discord, and it runs on GitHub, so no PC has to be on.
   results" ticked.
 - **Gamba's recap format:** `12/23/2026: +5.21u`, then `This month:`,
   `This year:` and `All time:` lines.
-- **Tests:** `node --test Bot/record.test.mjs`
+- **Gamba's wins:** pictures in `winning-slips`, and pictures posted with the
+  word "cash" in his football and basketball channels. The slip has to say it
+  won, so a screenshot that still says "Open" is skipped. FanDuel, DraftKings
+  and theScore Bet are understood; round robins are not. The pictures are read
+  by Tesseract on the GitHub machine, with no key and no cost.
+- **Unit size:** slips are in dollars, so `DOLLARS_PER_UNIT` in `Bot/slips.mjs`
+  turns them into units. Change it if Gamba's unit changes.
+- **Tests:** `npm ci --prefix Bot`, then `node --test Bot/record.test.mjs Bot/slips.test.mjs`
 
 Run `git pull` before working on the site, since the updater commits to `main`.
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { formatDate, formatUnits, recentWins } from "../lib/record";
+import { accentOf } from "../lib/accents";
+import { capperById, formatDate, formatUnits, recentWins } from "../lib/record";
 import LiveDot from "./ui/LiveDot";
 import SportIcon from "./ui/SportIcon";
 
@@ -16,7 +17,10 @@ const Wins = ({ copy = false }) => (
         </span>
         <span className="font-semibold text-ink">{w.pick}</span>
         <span className="font-display font-bold text-win tabular-nums">{formatUnits(w.units)}</span>
-        <span className="text-xs text-ink-subtle">
+        <span className="flex items-center gap-1.5 text-xs text-ink-subtle">
+          <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${accentOf(capperById[w.capper]).dot}`} />
+          {capperById[w.capper].name}
+          <span aria-hidden="true">·</span>
           {formatDate(w.date, { month: "short", day: "numeric" })}
         </span>
       </li>

@@ -58,7 +58,6 @@ export const cappers = CAPPERS.map((capper) => {
     allTime: numbers.allTime,
     history,
     daily,
-    sportUnits: numbers.sports ?? [],
     periods: {
       week: sum(WEEK.map((day) => daily[day] ?? 0)),
       month: numbers.month,
