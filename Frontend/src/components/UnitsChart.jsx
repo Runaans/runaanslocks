@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LineChart } from "lucide-react";
-import { UNITS_HISTORY } from "../lib/history";
 import { cappers, formatUnits } from "../lib/record";
 import { accentOf } from "../lib/accents";
 
@@ -64,11 +63,10 @@ const segment = (pts) => {
 };
 
 const SERIES = cappers
-  .filter((c) => UNITS_HISTORY[c.id]?.length)
   .map((c) => ({
     capper: c,
     color: accentOf(c).chart,
-    points: UNITS_HISTORY[c.id].map(([d, v]) => ({ t: toTime(d), v })),
+    points: c.history.map(([d, v]) => ({ t: toTime(d), v })),
   }));
 
 const LAST_T = Math.max(...SERIES.map((s) => s.points.at(-1).t));
@@ -182,7 +180,7 @@ const UnitsChart = () => {
   const onMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const t = tMin + ((e.clientX - rect.left - M.left) / innerW) * (LAST_T - tMin);
-    // Snap to the nearest day anyone posted a recap
+    // Snap to the nearest day with a result
     let best = times[0];
     for (const tt of times) if (Math.abs(tt - t) < Math.abs(best - t)) best = tt;
     setHoverT(best);
@@ -258,7 +256,7 @@ const UnitsChart = () => {
           height={H}
           viewBox={`0 0 ${width} ${H}`}
           role="img"
-          aria-label={`Running all-time units for ${SERIES.map((s) => s.capper.name).join(" and ")}, from each daily recap.`}
+          aria-label={`Running all-time units for ${SERIES.map((s) => s.capper.name).join(" and ")}, by day.`}
           className="block touch-pan-y select-none"
           onPointerMove={onMove}
           onPointerDown={onMove}
@@ -362,7 +360,15 @@ const UnitsChart = () => {
                   />
                 ))}
 
-                {/* End marker and direct label */}
+                {/* End marker and direct label. The ring keeps pulsing: this is
+                    where the next result lands. */}
+                <circle
+                  cx={x(s.pts.at(-1).t)}
+                  cy={y(s.pts.at(-1).v)}
+                  r="4.5"
+                  fill={s.color}
+                  className="chart-pulse"
+                />
                 <circle
                   cx={x(s.pts.at(-1).t)}
                   cy={y(s.pts.at(-1).v)}
@@ -437,8 +443,8 @@ const UnitsChart = () => {
       </div>
 
       <p className="mt-3 text-xs text-ink-subtle">
-        Each point is a daily recap from the Discord. Dashed stretches are breaks
-        with no recaps posted.
+        Each point is a day with results. Some of Gamba's early points cover a
+        week. Dashed stretches are breaks with nothing logged.
       </p>
 
       <table className="sr-only">

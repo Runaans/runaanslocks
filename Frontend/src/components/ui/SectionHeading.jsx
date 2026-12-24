@@ -1,3 +1,5 @@
+import Reveal from "./Reveal";
+
 /** Eyebrow + title + optional lead paragraph, used by every landing section. */
 const SectionHeading = ({
   eyebrow,
@@ -10,7 +12,7 @@ const SectionHeading = ({
   const centered = align === "center";
 
   return (
-    <div
+    <Reveal
       className={`${centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"} ${className}`}
     >
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
@@ -24,7 +26,7 @@ const SectionHeading = ({
           {lead}
         </p>
       )}
-    </div>
+    </Reveal>
   );
 };
 

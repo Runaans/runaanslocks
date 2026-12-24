@@ -1,5 +1,6 @@
 import Seo from "../components/Seo";
 import Herobar from "../components/Herobar";
+import WinsTicker from "../components/WinsTicker";
 import Results from "../components/Results";
 import Explore from "../components/Explore";
 import Reviews from "../components/Reviews";
@@ -19,6 +20,7 @@ const Home = () => (
     />
 
     <Herobar />
+    <WinsTicker />
     <Results />
     <Explore />
     <Reviews />

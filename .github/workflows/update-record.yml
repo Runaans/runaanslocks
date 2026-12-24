@@ -1,0 +1,54 @@
+name: Update record
+
+# Reads the picks sheet and the Gamba recaps, and commits the new numbers when
+# they change. The commit makes Vercel redeploy the site.
+on:
+  schedule:
+    # Every four hours, from 9pm Eastern onward (times are UTC)
+    - cron: "23 1-21/4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-record
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the rules
+        run: node --test Bot/record.test.mjs
+
+      - name: Read the latest results
+        id: record
+        run: node Bot/update-record.mjs
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          SPREADSHEET_ID: ${{ secrets.SPREADSHEET_ID }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+
+      - name: Publish
+        if: steps.record.outputs.changed == 'true'
+        env:
+          UPDATED: ${{ steps.record.outputs.updated }}
+        run: |
+          # Same author as the rest of the repo
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git add Frontend/src/data/record.json
+          git commit -m "Update record to $UPDATED"
+          git pull --rebase
+          git push
+
+      # Good numbers are already out by now. Failing here makes GitHub email
+      # the owner about whatever couldn't be read.
+      - name: Report problems
+        if: steps.record.outputs.problems != '0'
+        run: |
+          echo "Something couldn't be read. See the warnings on this run."
+          exit 1

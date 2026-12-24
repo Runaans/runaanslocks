@@ -13,65 +13,30 @@ import avatarHavon from "../assets/havon1.avif";
 export const STATS = [
   { id: "cappers", value: 2, label: "Expert cappers", suffix: "" },
   { id: "members", value: 150, label: "Community members", suffix: "+" },
-  { id: "units", value: 100, label: "Units won", suffix: "+" },
   { id: "winnings", value: 10000, label: "In member winnings", prefix: "$", suffix: "+", separator: "," },
 ];
 
 /**
- * Betting record, shown right under the hero. This is the hook of the site.
- *
- * Every number here must come from the real recaps each capper posts in their
- * Discord tracker channel. The combined totals are worked out by adding the
- * cappers together, so only the per-capper numbers need updating.
- *
- * Leave anything unknown as null. Locally (npm run dev) a null shows as "?";
- * on the live site it is hidden, so a missing number never ships as a made-up
- * one.
+ * Who the cappers are. Their numbers are not here: the updater in Bot/ reads
+ * them from the picks sheet and the Discord recaps into src/data/record.json,
+ * and lib/record.js joins the two by id.
  */
-export const RECORD = {
-  // Date of the latest recaps these numbers come from, as "YYYY-MM-DD"
-  updated: "2026-11-05",
-  // The periods shown for every capper, in this order. Each capper's
-  // periods object below needs a value for every id listed here.
-  periods: [
-    { id: "day", label: "November 5" },
-    { id: "month", label: "November" },
-    { id: "year", label: "2026 so far" },
-  ],
-  cappers: [
-    {
-      id: "runaans",
-      name: "Runaans",
-      role: "Owner",
-      sports: ["Football", "Basketball", "Soccer"],
-      accent: "violet",
-      allTime: 68.69,
-      periods: { day: -2.88, month: 6.13, year: 63.5 },
-    },
-    {
-      id: "gamba",
-      name: "Gamba",
-      role: "Capper",
-      sports: ["Football", "Basketball"],
-      accent: "gold",
-      allTime: 178.01,
-      periods: { day: 0.89, month: 36.87, year: 167.75 },
-    },
-  ],
-  seasons: [
-    // Both cappers combined. approx: true shows a whole number ("+78u") for a
-    // figure that was only given rounded.
-    { id: "nfl", league: "NFL", season: "2026 season", units: 78, approx: true },
-  ],
-  // Latest cashed picks, newest first. Up to five are shown. tag is a short
-  // label such as the league, capper is a capper id from above, odds is optional.
-  recentWins: [
-    { date: "2026-11-01", capper: "runaans", tag: "NFL", pick: "Bhayshul Tuten Over 61.5 Rushing Yards", units: 1.0 },
-    { date: "2026-11-01", capper: "runaans", tag: "NFL", pick: "Garrett Wilson Over 57.5 Rec. Yards", units: 1.0 },
-    { date: "2026-11-01", capper: "runaans", tag: "NFL", pick: "Okonkwo 31+ Rec. Yards", units: 1.0 },
-    { date: "2026-11-01", capper: "runaans", tag: "NFL", pick: "Makai Lemon Over 43.5 Rec. Yards", units: 1.0 },
-  ],
-};
+export const CAPPERS = [
+  {
+    id: "runaans",
+    name: "Runaans",
+    role: "Owner",
+    sports: ["Football", "Basketball", "Soccer"],
+    accent: "violet",
+  },
+  {
+    id: "gamba",
+    name: "Gamba",
+    role: "Capper",
+    sports: ["Football", "Basketball"],
+    accent: "gold",
+  },
+];
 
 export const FEATURES = [
   {

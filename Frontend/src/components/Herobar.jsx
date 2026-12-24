@@ -24,6 +24,15 @@ const Herobar = () => (
       aria-hidden="true"
       className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_45%,rgba(139,92,255,0.28),transparent_58%)]"
     />
+    <div aria-hidden="true" className="grid-overlay grid-drift absolute inset-0 -z-10 opacity-60" />
+    <div
+      aria-hidden="true"
+      className="aurora absolute top-[8%] left-[4%] -z-10 h-96 w-96 rounded-full bg-brand-500/30 blur-[90px]"
+    />
+    <div
+      aria-hidden="true"
+      className="aurora aurora-late absolute right-[2%] bottom-[4%] -z-10 h-80 w-80 rounded-full bg-fuchsia-500/20 blur-[90px]"
+    />
     <div
       aria-hidden="true"
       className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-b from-transparent to-surface-0"
@@ -41,7 +50,7 @@ const Herobar = () => (
 
         <h1 className="mt-5 text-[2.75rem] leading-[1.05] font-extrabold tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl">
           Your edge in{" "}
-          <span className="bg-gradient-to-r from-brand-200 via-brand-400 to-brand-600 bg-clip-text text-transparent">
+          <span className="text-shimmer">
             sports betting
           </span>
         </h1>
@@ -58,7 +67,7 @@ const Herobar = () => (
             href={SITE.joinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-lg btn-primary w-full sm:w-auto"
+            className="btn btn-lg btn-primary btn-sheen w-full sm:w-auto"
           >
             Join free on Discord
             <ArrowUpRight size={18} aria-hidden="true" />

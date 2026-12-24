@@ -8,6 +8,7 @@ community offering free daily data-driven picks and transparent unit tracking.
 | Path        | What it is                                                        |
 | ----------- | ----------------------------------------------------------------- |
 | `Frontend/` | React 19 + Vite + Tailwind v4 marketing site. Deployed on Vercel.  |
+| `Bot/`      | Keeps the units and wins on the site up to date. Runs on GitHub.    |
 | `Backend/`  | Express API. Not yet used by the site; see the notes in the file.  |
 
 > **Vercel:** the project's **Root Directory** must be set to `Frontend`, since
@@ -28,7 +29,9 @@ Notable files:
 - `src/lib/site.js`: domain, socials, navigation, and the response-time
   promise. Change these here; nothing else hardcodes them.
 - `src/lib/content.js`: copy shared between the page and the structured data
-  (features, reviews, pricing, FAQ, case studies).
+  (cappers, features, reviews, pricing, FAQ).
+- `src/data/record.json`: every unit and win on the site. Written by `Bot/`, so
+  never edit it by hand.
 - `src/components/Seo.jsx`: per-route title, description, canonical, social
   card, and JSON-LD.
 - `vercel.json`: SPA rewrites and security headers (HSTS, CSP, and friends).
@@ -37,6 +40,26 @@ Notable files:
 
 `VITE_BASE_PATH` overrides the base path and defaults to `/`. Set it only when
 deploying under a sub-path.
+
+## Record updater
+
+`.github/workflows/update-record.yml` runs `Bot/update-record.mjs` every four
+hours. It reads the picks sheet (Runaans) and the `gamba-tracker` channel
+(Gamba), rewrites `Frontend/src/data/record.json`, and commits it when a number
+changed. That commit redeploys the site. It only reads from the sheet and
+Discord, and it runs on GitHub, so no PC has to be on.
+
+- **Setup, once:** `node Bot/add-secrets.mjs "../Runaans Bot"` copies the three
+  logins it needs into the repo's GitHub secrets.
+- **Update right now:** Actions tab, "Update record", "Run workflow".
+- **When something can't be read** (a typo in a recap, a broken date, a cleared
+  sheet) the site keeps the last good numbers, the run fails, and GitHub emails
+  the owner. Fix the post or the row and the next run picks it up.
+- **Gamba's recap format:** `12/23/2026: +5.21u`, then `This month:`,
+  `This year:` and `All time:` lines.
+- **Tests:** `node --test Bot/record.test.mjs`
+
+Run `git pull` before working on the site, since the updater commits to `main`.
 
 ## Backend
 

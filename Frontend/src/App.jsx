@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
@@ -13,7 +14,8 @@ import NotFound from "./pages/NotFound";
 
 function App() {
   return (
-    <>
+    // Anyone who asks their device for less motion gets none of the sliding
+    <MotionConfig reducedMotion="user">
       <ScrollManager />
       <WhopPixel />
 
@@ -29,7 +31,7 @@ function App() {
 
       <Analytics />
       <SpeedInsights />
-    </>
+    </MotionConfig>
   );
 }
 

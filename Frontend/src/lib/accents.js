@@ -1,6 +1,6 @@
 /**
  * Per-capper accent colours. Runaans carries the brand violet; Gamba gets the
- * gold his name shows in the Discord. Profit itself is always green, so these
+ * gold that name shows in the Discord. Profit itself is always green, so these
  * only ever mark who a number belongs to.
  */
 export const ACCENTS = {

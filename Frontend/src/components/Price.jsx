@@ -3,6 +3,7 @@ import { PRICING_PLANS } from "../lib/content";
 import { SITE } from "../lib/site";
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
 
 const Price = () => (
   <Section id="pricing">
@@ -13,9 +14,10 @@ const Price = () => (
     />
 
     <div className="mt-14 grid gap-5 lg:grid-cols-3 lg:items-start">
-      {PRICING_PLANS.map((plan) => (
-        <div
+      {PRICING_PLANS.map((plan, i) => (
+        <Reveal
           key={plan.id}
+          delay={i * 0.1}
           className={`relative flex flex-col rounded-2xl border p-7 sm:p-8 ${
             plan.featured
               ? "border-brand-500/40 bg-surface-2 shadow-glow lg:-mt-3 lg:pb-10"
@@ -85,7 +87,7 @@ const Price = () => (
               </a>
             )}
           </div>
-        </div>
+        </Reveal>
       ))}
     </div>
 

@@ -1,0 +1,170 @@
+/**
+ * Reads the latest results and rewrites Frontend/src/data/record.json.
+ * Runs on a schedule from .github/workflows/update-record.yml.
+ *
+ *   node --env-file=.env Bot/update-record.mjs
+ *
+ * Needs DISCORD_TOKEN, SPREADSHEET_ID and either GOOGLE_CREDENTIALS (the
+ * service account JSON itself) or GOOGLE_CREDENTIALS_FILE (a path to it).
+ * It only ever reads from the sheet and Discord.
+ *
+ * If one source is unreadable, that capper keeps the numbers already on the
+ * site and the run reports a problem. This repo's logs are public, so nothing
+ * from the sheet itself is printed.
+ */
+import { createSign } from "node:crypto";
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  buildRecord,
+  easternDay,
+  gambaRecord,
+  parseSheet,
+  recentWins,
+  runaansRecord,
+  sheetProblem,
+} from "./record.mjs";
+
+const OUT = new URL("../Frontend/src/data/record.json", import.meta.url);
+const BASELINE = new URL("./gamba-baseline.json", import.meta.url);
+
+const SHEET_TAB = "TOKEN PICKS";
+const FIRST_ROW = 12;
+
+const GAMBA_CHANNEL = "1414467955546263685";
+// Only this account's posts count, so nobody else in the channel can move the numbers
+const GAMBA_USER = "333386046920458261";
+// The recap for Oct 26, 2026. Everything up to it is in gamba-baseline.json.
+const BASELINE_POST = "1564495841149067327";
+
+const need = (name) => {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`${name} is not set.`);
+  return value;
+};
+
+const request = async (what, url, options = {}, tries = 3) => {
+  let reason;
+  for (let i = 0; i < tries; i++) {
+    if (i) await new Promise((r) => setTimeout(r, 2000 * 2 ** i));
+    try {
+      const res = await fetch(url, { ...options, signal: AbortSignal.timeout(20_000) });
+      if (res.ok) return await res.json();
+      reason = `answered ${res.status}`;
+      if (res.status !== 429 && res.status < 500) break;
+    } catch (e) {
+      reason = `failed (${e.name})`;
+    }
+  }
+  throw new Error(`${what} ${reason}.`);
+};
+
+const googleToken = async () => {
+  const raw = process.env.GOOGLE_CREDENTIALS?.trim() || readFileSync(need("GOOGLE_CREDENTIALS_FILE"), "utf8");
+  let key;
+  try {
+    key = JSON.parse(raw);
+  } catch {
+    // JSON.parse quotes what it choked on, which here would be the key itself
+    throw new Error("The Google credentials aren't valid JSON.");
+  }
+  const now = Math.floor(Date.now() / 1000);
+  const encode = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const claim = `${encode({ alg: "RS256", typ: "JWT" })}.${encode({
+    iss: key.client_email,
+    scope: "https://www.googleapis.com/auth/spreadsheets.readonly",
+    aud: "https://oauth2.googleapis.com/token",
+    iat: now,
+    exp: now + 600,
+  })}`;
+  const signature = createSign("RSA-SHA256").update(claim).sign(key.private_key, "base64url");
+  const { access_token } = await request("Google sign-in", "https://oauth2.googleapis.com/token", {
+    method: "POST",
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: `${claim}.${signature}`,
+    }),
+  });
+  return access_token;
+};
+
+const readSheet = async () => {
+  const id = need("SPREADSHEET_ID");
+  const range = encodeURIComponent(`${SHEET_TAB}!A${FIRST_ROW}:I`);
+  const { values = [] } = await request(
+    "The picks sheet",
+    `https://sheets.googleapis.com/v4/spreadsheets/${id}/values/${range}`,
+    { headers: { Authorization: `Bearer ${await googleToken()}` } },
+  );
+  return values;
+};
+
+const readGambaPosts = async () => {
+  const headers = {
+    Authorization: `Bot ${need("DISCORD_TOKEN")}`,
+    "User-Agent": "DiscordBot (https://runaanslocks.com, 1.0)",
+  };
+  const posts = [];
+  let after = BASELINE_POST;
+  for (;;) {
+    const page = await request(
+      "Discord",
+      `https://discord.com/api/v10/channels/${GAMBA_CHANNEL}/messages?limit=100&after=${after}`,
+      { headers },
+    );
+    posts.push(...page.filter((m) => m.author.id === GAMBA_USER).map((m) => ({ at: m.timestamp, content: m.content })));
+    if (page.length < 100) return posts;
+    after = page.map((m) => m.id).reduce((a, b) => (BigInt(a) > BigInt(b) ? a : b));
+  }
+};
+
+const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
+const problems = [];
+
+/** A source that fails keeps its last published numbers. */
+const orPrevious = async (load, fallback) => {
+  try {
+    return await load();
+  } catch (e) {
+    problems.push(e.message);
+    if (!fallback) throw e;
+    return fallback;
+  }
+};
+
+const runaans = await orPrevious(async () => {
+  const { plays, problems: found } = parseSheet(await readSheet(), easternDay(Date.now()), FIRST_ROW);
+  const wrong = sheetProblem(plays, previous);
+  if (wrong) throw new Error(wrong);
+  problems.push(...found);
+  return { record: runaansRecord(plays), wins: recentWins(plays) };
+}, previous && { record: previous.cappers.runaans, wins: previous.recentWins });
+
+const gamba = await orPrevious(async () => {
+  const { record, problems: found } = gambaRecord(
+    JSON.parse(readFileSync(BASELINE, "utf8")),
+    await readGambaPosts(),
+  );
+  problems.push(...found);
+  return record;
+}, previous?.cappers.gamba);
+
+const record = buildRecord(runaans.record, gamba, runaans.wins);
+const text = `${JSON.stringify(record, null, 2)}\n`;
+const changed = !previous || JSON.stringify(previous) !== JSON.stringify(record);
+if (changed) writeFileSync(OUT, text);
+
+const { cappers } = record;
+console.log(
+  `${changed ? "Updated" : "No change"}: Runaans ${cappers.runaans.allTime}u to ${cappers.runaans.updated}, ` +
+    `Gamba ${cappers.gamba.allTime}u to ${cappers.gamba.updated}.`,
+);
+for (const p of problems) console.log(`::warning::${p}`);
+
+if (process.env.GITHUB_OUTPUT) {
+  appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    `changed=${changed}\nupdated=${record.updated}\nproblems=${problems.length}\n`,
+  );
+} else if (problems.length) {
+  process.exitCode = 1;
+}

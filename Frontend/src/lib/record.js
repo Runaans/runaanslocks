@@ -1,39 +1,78 @@
 /**
- * Formatting and derived numbers for the betting record in content.js.
- *
- * Unknown values are null. Locally they render as "?" so the gaps are obvious;
- * in a production build anything unknown is dropped instead of shown.
+ * The betting record, ready to show. The numbers come from data/record.json,
+ * which the updater in Bot/ rewrites. Never edit that file by hand: the next
+ * run would overwrite it.
  */
-import { RECORD } from "./content";
+import data from "../data/record.json";
+import { CAPPERS } from "./content";
 
-export const SHOW_PLACEHOLDERS = import.meta.env.DEV;
+const round2 = (n) => Math.round(n * 100) / 100;
+const sum = (values) => round2(values.reduce((a, b) => a + b, 0));
 
-export const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+/** The newest day either capper has a result for, as "YYYY-MM-DD". */
+export const UPDATED = data.updated;
 
-/** Show a value when it is known, or as a "?" placeholder while developing. */
-export const show = (known) => known || SHOW_PLACEHOLDERS;
+/** "2026-10-06" to "Oct 6, 2026". Parsed as a local date so it never shifts a day. */
+export const formatDate = (iso, opts = { month: "short", day: "numeric", year: "numeric" }) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", opts);
+};
 
-/** A recent win needs a date, a pick and the units it paid. */
-export const isCompleteWin = (w) =>
-  Boolean(w) && Boolean(w.date) && Boolean(w.pick) && isNum(w.units);
+/**
+ * "+12.50u" / "−3.00u", matching the two decimals the Discord recaps use.
+ * A true minus sign so it lines up with the plus.
+ */
+export const formatUnits = (u) =>
+  `${u > 0 ? "+" : u < 0 ? "−" : ""}${Math.abs(u).toFixed(2)}u`;
 
-/** Adds up a list of unit figures, or null if any of them is still unknown. */
-const sum = (values) =>
-  values.length > 0 && values.every(isNum)
-    ? Math.round(values.reduce((a, b) => a + b, 0) * 100) / 100
-    : null;
+/** Green for profit, red for a loss, neutral for a day that broke even. */
+export const unitsTone = (u) => (u > 0 ? "text-win" : u < 0 ? "text-loss" : "text-ink-muted");
 
-/** Cappers with a known all-time figure (or every capper, while developing). */
-export const cappers = RECORD.cappers.filter((c) => show(isNum(c.allTime)));
+const lastDays = (count) => {
+  const [y, m, d] = UPDATED.split("-").map(Number);
+  return Array.from({ length: count }, (_, i) =>
+    new Date(Date.UTC(y, m - 1, d - (count - 1 - i))).toISOString().slice(0, 10),
+  );
+};
 
-export const capperById = Object.fromEntries(RECORD.cappers.map((c) => [c.id, c]));
+/** Units won or lost on each day with a result: the change in the running total. */
+const dailyChange = (history) =>
+  Object.fromEntries(history.map(([day, total], i) => [day, round2(total - (history[i - 1]?.[1] ?? 0))]));
+
+const WEEK = lastDays(7);
+
+export const PERIODS = [
+  { id: "week", label: "Last 7 days" },
+  { id: "month", label: formatDate(UPDATED, { month: "long" }) },
+  { id: "year", label: `${UPDATED.slice(0, 4)} so far` },
+];
+
+export const cappers = CAPPERS.map((capper) => {
+  const numbers = data.cappers[capper.id];
+  const history = Object.entries(numbers.history);
+  const daily = dailyChange(history);
+
+  return {
+    ...capper,
+    updated: numbers.updated,
+    allTime: numbers.allTime,
+    history,
+    daily,
+    sportUnits: numbers.sports ?? [],
+    periods: {
+      week: sum(WEEK.map((day) => daily[day] ?? 0)),
+      month: numbers.month,
+      year: numbers.year,
+    },
+  };
+});
+
+export const capperById = Object.fromEntries(cappers.map((c) => [c.id, c]));
 
 /** Every capper added together, so the combined numbers can never drift. */
 export const combined = {
-  allTime: sum(RECORD.cappers.map((c) => c.allTime)),
-  periods: Object.fromEntries(
-    RECORD.periods.map((p) => [p.id, sum(RECORD.cappers.map((c) => c.periods?.[p.id]))]),
-  ),
+  allTime: sum(cappers.map((c) => c.allTime)),
+  periods: Object.fromEntries(PERIODS.map((p) => [p.id, sum(cappers.map((c) => c.periods[p.id]))])),
 };
 
 /**
@@ -41,24 +80,14 @@ export const combined = {
  * meaningful while everyone is in profit, so it is null otherwise.
  */
 export const shareOf = (capper) =>
-  isNum(capper.allTime) && combined.allTime > 0 && RECORD.cappers.every((c) => c.allTime > 0)
-    ? (capper.allTime / combined.allTime) * 100
-    : null;
+  cappers.every((c) => c.allTime > 0) ? (capper.allTime / combined.allTime) * 100 : null;
 
-/**
- * "+12.50u" / "−3.00u", matching the two decimals the Discord recaps use.
- * A true minus sign so it lines up with the plus. approx drops the decimals
- * for a figure that was only given as a round number.
- */
-export const formatUnits = (u, { approx = false } = {}) => {
-  if (!isNum(u)) return "?";
-  const sign = u > 0 ? "+" : u < 0 ? "−" : "";
-  return `${sign}${Math.abs(u).toFixed(approx ? 0 : 2)}u`;
-};
+/** The last two weeks, oldest first. total is null on a day nobody had a result. */
+export const dailyResults = lastDays(14).map((day) => {
+  const results = cappers
+    .filter((c) => c.daily[day] !== undefined)
+    .map((c) => ({ capper: c, units: c.daily[day] }));
+  return { day, results, total: results.length ? sum(results.map((r) => r.units)) : null };
+});
 
-/** "2026-10-06" to "Oct 6, 2026". Parsed as a local date so it never shifts a day. */
-export const formatDate = (iso, opts = { month: "short", day: "numeric", year: "numeric" }) => {
-  if (!iso) return null;
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-US", opts);
-};
+export const recentWins = data.recentWins;
