@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "cappers": {
     "runaans": {
-      "updated": "2026-12-25",
-      "plays": 1786,
-      "allTime": 68.39,
-      "month": 2.71,
-      "year": 63.2,
+      "updated": "2026-12-26",
+      "plays": 1792,
+      "allTime": 71.32,
+      "month": 5.64,
+      "year": 66.13,
       "history": {
         "2025-09-11": 0.05,
         "2025-09-14": -0.71,
@@ -299,14 +299,15 @@
         "2026-12-20": 69.58,
         "2026-12-21": 67.28,
         "2026-12-24": 68.03,
-        "2026-12-25": 68.39
+        "2026-12-25": 68.39,
+        "2026-12-26": 71.32
       }
     },
     "gamba": {
-      "updated": "2026-12-25",
-      "allTime": 283.14,
-      "month": 72.2,
-      "year": 272.88,
+      "updated": "2026-12-26",
+      "allTime": 287.54,
+      "month": 76.6,
+      "year": 277.28,
       "history": {
         "2025-09-11": 14.45,
         "2025-09-12": 14.25,
@@ -468,11 +469,60 @@
         "2026-12-22": 275.33,
         "2026-12-23": 280.54,
         "2026-12-24": 278.64,
-        "2026-12-25": 283.14
+        "2026-12-25": 283.14,
+        "2026-12-26": 287.54
       }
     }
   },
   "recentWins": [
+    {
+      "date": "2026-12-26",
+      "capper": "gamba",
+      "sport": "basketball",
+      "pick": "Nicolas Claxton, Morez Johnson Jr. 10+ Rebounds",
+      "odds": "+2100",
+      "units": 10.5
+    },
+    {
+      "date": "2026-12-26",
+      "capper": "gamba",
+      "sport": "basketball",
+      "pick": "Nicolas Claxton, Morez Johnson Jr. 8+ Rebounds",
+      "odds": "+475",
+      "units": 2.38
+    },
+    {
+      "date": "2026-12-26",
+      "capper": "runaans",
+      "sport": "football",
+      "pick": "Samaje Perine Over 56.5 Rush",
+      "odds": "-113",
+      "units": 1
+    },
+    {
+      "date": "2026-12-26",
+      "capper": "runaans",
+      "sport": "basketball",
+      "pick": "Schroder 5/5+",
+      "odds": "-115",
+      "units": 1
+    },
+    {
+      "date": "2026-12-26",
+      "capper": "runaans",
+      "sport": "basketball",
+      "pick": "Zion Over 21.5 Points",
+      "odds": "-110",
+      "units": 1
+    },
+    {
+      "date": "2026-12-26",
+      "capper": "runaans",
+      "sport": "basketball",
+      "pick": "Zion 25+",
+      "odds": "+170",
+      "units": 0.43
+    },
     {
       "date": "2026-12-25",
       "capper": "runaans",
@@ -506,22 +556,6 @@
       "units": 7.9
     },
     {
-      "date": "2026-12-21",
-      "capper": "runaans",
-      "sport": "football",
-      "pick": "K9 Over 85.5 Rushing Yards",
-      "odds": "-115",
-      "units": 1
-    },
-    {
-      "date": "2026-12-21",
-      "capper": "runaans",
-      "sport": "basketball",
-      "pick": "Kolek 10+ Points",
-      "odds": "-113",
-      "units": 1
-    },
-    {
       "date": "2026-12-20",
       "capper": "gamba",
       "sport": "football",
@@ -530,44 +564,12 @@
       "units": 1.99
     },
     {
-      "date": "2026-12-20",
-      "capper": "runaans",
-      "sport": "football",
-      "pick": "Gibbs Over 84.5 Rushing Yards",
-      "odds": "-115",
-      "units": 1
-    },
-    {
-      "date": "2026-12-20",
-      "capper": "runaans",
-      "sport": "football",
-      "pick": "Tucker Over 76.5 RR",
-      "odds": "-113",
-      "units": 1
-    },
-    {
       "date": "2026-12-19",
       "capper": "gamba",
       "sport": "basketball",
       "pick": "Ja Morant 30+ Points + Quentin Grimes 25+ Points",
       "odds": "+5000",
       "units": 25
-    },
-    {
-      "date": "2026-12-19",
-      "capper": "gamba",
-      "sport": "football",
-      "pick": "DJ Moore, Luther Burden III 80+ Rec Yards + Khalil Shakir, Rome Odunze 60+ Rec Yards",
-      "odds": "+3900",
-      "units": 15.6
-    },
-    {
-      "date": "2026-12-19",
-      "capper": "gamba",
-      "sport": "football",
-      "pick": "Rome Odunze, Khalil Shakir 100+ Rec Yards",
-      "odds": "+2200",
-      "units": 11
     }
   ]
 }
