@@ -2,11 +2,11 @@
   "updated": "2026-12-27",
   "cappers": {
     "runaans": {
-      "updated": "2026-12-26",
-      "plays": 1794,
-      "allTime": 70.02,
-      "month": 4.34,
-      "year": 64.83,
+      "updated": "2026-12-27",
+      "plays": 1802,
+      "allTime": 65.95,
+      "month": 0.27,
+      "year": 60.76,
       "history": {
         "2025-09-11": 0.05,
         "2025-09-14": -0.71,
@@ -300,7 +300,8 @@
         "2026-12-21": 67.28,
         "2026-12-24": 68.03,
         "2026-12-25": 68.39,
-        "2026-12-26": 70.02
+        "2026-12-26": 70.02,
+        "2026-12-27": 65.95
       }
     },
     "gamba": {
@@ -477,6 +478,14 @@
   },
   "recentWins": [
     {
+      "date": "2026-12-27",
+      "capper": "runaans",
+      "sport": "football",
+      "pick": "Braelon Allen Over 13.5 Longest Rush",
+      "odds": "-114",
+      "units": 1
+    },
+    {
       "date": "2026-12-26",
       "capper": "gamba",
       "sport": "basketball",
@@ -530,14 +539,6 @@
       "sport": "football",
       "pick": "Pat Bryant Over 53.5 Rec Yards",
       "odds": "-115",
-      "units": 1
-    },
-    {
-      "date": "2026-12-25",
-      "capper": "runaans",
-      "sport": "football",
-      "pick": "Konata Mumpfield 42+ Rec Yards",
-      "odds": "-113",
       "units": 1
     },
     {
