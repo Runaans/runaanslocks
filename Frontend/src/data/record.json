@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "cappers": {
     "runaans": {
-      "updated": "2026-12-27",
-      "plays": 1802,
-      "allTime": 65.95,
-      "month": 0.27,
-      "year": 60.76,
+      "updated": "2026-12-31",
+      "plays": 1807,
+      "allTime": 62.54,
+      "month": -3.14,
+      "year": 57.35,
       "history": {
         "2025-09-11": 0.05,
         "2025-09-14": -0.71,
@@ -301,14 +301,16 @@
         "2026-12-24": 68.03,
         "2026-12-25": 68.39,
         "2026-12-26": 70.02,
-        "2026-12-27": 65.95
+        "2026-12-27": 65.95,
+        "2026-12-30": 64.17,
+        "2026-12-31": 62.54
       }
     },
     "gamba": {
-      "updated": "2026-12-30",
-      "allTime": 264.86,
-      "month": 53.92,
-      "year": 254.6,
+      "updated": "2026-12-31",
+      "allTime": 263.65,
+      "month": 52.71,
+      "year": 253.39,
       "history": {
         "2025-09-11": 14.45,
         "2025-09-12": 14.25,
@@ -475,11 +477,28 @@
         "2026-12-27": 277.24,
         "2026-12-28": 269.24,
         "2026-12-29": 261.54,
-        "2026-12-30": 264.86
+        "2026-12-30": 264.86,
+        "2026-12-31": 263.65
       }
     }
   },
   "recentWins": [
+    {
+      "date": "2026-12-31",
+      "capper": "gamba",
+      "sport": "football",
+      "pick": "Matthew Hibner, Mike Gesicki 20+ Rec Yards",
+      "odds": "+375",
+      "units": 1.88
+    },
+    {
+      "date": "2026-12-30",
+      "capper": "runaans",
+      "sport": "basketball",
+      "pick": "Jamal Shead 10+ Assists",
+      "odds": "+112",
+      "units": 1.12
+    },
     {
       "date": "2026-12-27",
       "capper": "runaans",
@@ -537,14 +556,6 @@
       "units": 0.43
     },
     {
-      "date": "2026-12-25",
-      "capper": "runaans",
-      "sport": "football",
-      "pick": "Pat Bryant Over 53.5 Rec Yards",
-      "odds": "-115",
-      "units": 1
-    },
-    {
       "date": "2026-12-23",
       "capper": "gamba",
       "sport": "basketball",
@@ -567,14 +578,6 @@
       "pick": "Chris Olave, Tee Higgins 80+ Rec Yards",
       "odds": "+397",
       "units": 1.99
-    },
-    {
-      "date": "2026-12-19",
-      "capper": "gamba",
-      "sport": "basketball",
-      "pick": "Ja Morant 30+ Points + Quentin Grimes 25+ Points",
-      "odds": "+5000",
-      "units": 25
     }
   ]
 }
